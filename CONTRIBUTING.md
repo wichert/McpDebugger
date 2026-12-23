@@ -86,13 +86,15 @@ Releases need these settings in GitHub:
 - Do not make the title check required. It does not run for the release pull request, because GitHub does not start
   workflows for pull requests that were made by a workflow.
 
-And these secrets for Actions:
+They also need an environment called `release`, under **Environments**. Only allow the `main` branch to deploy to it, so
+that workflows on other branches cannot read the signing secrets. Add these as environment secrets, not as repository
+secrets:
 
 | Secret | Value |
 | - | - |
 | `DEVELOPER_ID_P12` | Developer ID Application certificate with its private key, as a base64-encoded `.p12` file |
 | `DEVELOPER_ID_P12_PASSWORD` | Password of the `.p12` file |
-| `NOTARY_KEY` | Contents of the `.p8` file of an App Store Connect team API key |
+| `NOTARY_KEY` | Contents of the `.p8` file of an App Store Connect team API key with the Developer role |
 | `NOTARY_KEY_ID` | ID of that key |
 | `NOTARY_ISSUER_ID` | Issuer ID of the App Store Connect team |
 
