@@ -140,6 +140,44 @@ struct ToolUnitTests {
         #expect(Tool.headerValue("=?base64?literal?=") == "=?base64?PT9iYXNlNjQ/bGl0ZXJhbD89?=")
     }
 
+    // MARK: Annotations
+
+    /// Each annotation as `name=value: meaning`.
+    private func annotations(_ text: String) throws -> [String] {
+        let tool = try #require(Tool(["name": "t", "annotations": try json(text)], version: .v2026))
+        return tool.annotationList.map { "\($0.name)=\($0.value?.compact ?? "-"): \($0.meaning ?? "-")\($0.isInvalid ? " (invalid)" : "")" }
+    }
+
+    @Test(arguments: ["null", "{}", "[]"])
+    func missingAnnotationsShowTheDefaults(text: String) throws {
+        #expect(try annotations(text) == [
+            "readOnlyHint=-: Can change things",
+            "destructiveHint=-: Can destroy or overwrite data",
+            "idempotentHint=-: Repeating a call can have an extra effect",
+            "openWorldHint=-: Works with the outside world, such as the web",
+        ])
+    }
+
+    @Test func annotationsOfAReadOnlyTool() throws {
+        #expect(try annotations(#"{"title": "T", "x": [1], "openWorldHint": false, "destructiveHint": true, "readOnlyHint": true}"#) == [
+            "readOnlyHint=true: Only reads",
+            "destructiveHint=true: Has no meaning for a tool that only reads",
+            "idempotentHint=-: Has no meaning for a tool that only reads",
+            "openWorldHint=false: Works in a closed domain",
+            "title=\"T\": Name to show to people",
+            "x=[1]: -",
+        ])
+    }
+
+    @Test func invalidAnnotations() throws {
+        let list = try annotations(#"{"readOnlyHint": "true", "idempotentHint": null, "title": 5}"#)
+        #expect(list.filter { $0.hasSuffix("(invalid)") } == [
+            "readOnlyHint=\"true\": Should be true or false (invalid)",
+            "idempotentHint=null: Should be true or false (invalid)",
+            "title=5: Should be a string (invalid)",
+        ])
+    }
+
     private func tool(_ properties: String, _ version: ProtocolVersion = .v2026) throws -> Tool {
         try #require(Tool(try json(#"{"name": "t", "inputSchema": {"type": "object", "properties": \#(properties)}}"#), version: version))
     }

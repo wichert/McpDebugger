@@ -36,13 +36,6 @@ struct Tool: Identifiable, Equatable, Sendable {
         problem = scan.problem
     }
 
-    /// What the server claims about the tool. Clients must not rely on these.
-    var hints: [String] {
-        let names = [("readOnlyHint", "read-only"), ("destructiveHint", "destructive"),
-                     ("idempotentHint", "idempotent"), ("openWorldHint", "open world")]
-        return names.compactMap { key, label in annotations?[key]?.bool.map { $0 ? label : "not \(label)" } }
-    }
-
     /// The `Mcp-Param-*` headers for these arguments. Absent and null values have no header.
     func headers(for arguments: JSONValue) -> [Parameter] {
         headerArguments.compactMap { argument in

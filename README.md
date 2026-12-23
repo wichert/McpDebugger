@@ -106,6 +106,9 @@ Select a tool, fill in its arguments and press **Invoke**.
 
 ![A tool with its arguments as a form, its output schema and its result](docs/images/tool-call.png)
 
+**Annotations** lists what the server says about the tool, such as whether it only reads. For a hint that is not set, it
+shows what clients assume instead. Annotations are claims by the server, so they may be wrong.
+
 The arguments form is made from the tool's input schema. Switch to **JSON** to write the arguments yourself.
 
 Results are shown the way a client could show them. Choose **Raw** to see exactly what the server sent.

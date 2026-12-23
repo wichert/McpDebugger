@@ -33,6 +33,7 @@
 		9AC9B1C3EF1DDE8BBC2D9D78 /* SchemaValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A8CD3577E814989A66D46C /* SchemaValidatorTests.swift */; };
 		9F56E0F196545F32C96B2FCF /* ToolResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD716D7DFD5186B8B4247565 /* ToolResult.swift */; };
 		A607081CAC9C2B97D29F604C /* SchemaOutline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA80B6CD118BEF5557ABF75 /* SchemaOutline.swift */; };
+		B04297A9D73F93E4C91566F8 /* ToolAnnotations.swift in Sources */ = {isa = PBXBuildFile; fileRef = E79590848AD9FA342D3E87CD /* ToolAnnotations.swift */; };
 		B1D4C5EC761686FB5C506FBF /* HTTPMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA80AF9DB8DD8D24BD6472F2 /* HTTPMessages.swift */; };
 		BB273067892C31382B0C0483 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54B1CBCCE1059756B7D6A548 /* JSONValue.swift */; };
 		CC87CA79F7D036920A5A459D /* EndToEndTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A81D3131992AD5F4565FD8 /* EndToEndTests.swift */; };
@@ -45,6 +46,7 @@
 		EBC8D1C244EF493FD1445F75 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B4F901C8D9D094F93DCCE970 /* AppIcon.icon */; };
 		F39A97B17F965CEFA9E70FDA /* MarkdownText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC8A2CCA471214F7AB05E21 /* MarkdownText.swift */; };
 		F8CAACB929717DD41296C83C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A111616796FCA40173C1C7 /* ContentView.swift */; };
+		FC694F455765298759D95A40 /* ToolAnnotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB9BA94B62F9D7C46DBEC90 /* ToolAnnotation.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -85,6 +87,7 @@
 		8DB46A2BA36592E18626769F /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
 		8E1BA69E265B351020BE9C22 /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
 		9217BC8173B16F7E3DF94BC6 /* OutputSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputSchema.swift; sourceTree = "<group>"; };
+		AAB9BA94B62F9D7C46DBEC90 /* ToolAnnotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolAnnotation.swift; sourceTree = "<group>"; };
 		B2A81D3131992AD5F4565FD8 /* EndToEndTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndToEndTests.swift; sourceTree = "<group>"; };
 		B4F901C8D9D094F93DCCE970 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		BBF63E20C433373FF054D74C /* ToolCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolCheckerTests.swift; sourceTree = "<group>"; };
@@ -96,6 +99,7 @@
 		D8A6D3B4030FA7C072DC2DD6 /* ProxyResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxyResolver.swift; sourceTree = "<group>"; };
 		DAD84DABC797311172532875 /* SchemaForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemaForm.swift; sourceTree = "<group>"; };
 		E0A8CD3577E814989A66D46C /* SchemaValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemaValidatorTests.swift; sourceTree = "<group>"; };
+		E79590848AD9FA342D3E87CD /* ToolAnnotations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolAnnotations.swift; sourceTree = "<group>"; };
 		F535E0E0A3AD2DD39591953C /* CallbackListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallbackListener.swift; sourceTree = "<group>"; };
 		FA80AF9DB8DD8D24BD6472F2 /* HTTPMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPMessages.swift; sourceTree = "<group>"; };
 		FBD4FE8D0C78CB7C41934028 /* SequenceDiagram.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SequenceDiagram.swift; sourceTree = "<group>"; };
@@ -167,6 +171,7 @@
 				7AA80B6CD118BEF5557ABF75 /* SchemaOutline.swift */,
 				10EC7B26501F1AC394F027E9 /* SchemaValidator.swift */,
 				8BD29CE3A8EE678691B9E00E /* Tool.swift */,
+				AAB9BA94B62F9D7C46DBEC90 /* ToolAnnotation.swift */,
 				3F460FDA4E11A148D0CCC9A9 /* ToolCall.swift */,
 				053027F39A73342258AB865D /* ToolChecker.swift */,
 				4220F1824C3EE9ECDE880690 /* ToolRunner.swift */,
@@ -214,6 +219,7 @@
 				FBD4FE8D0C78CB7C41934028 /* SequenceDiagram.swift */,
 				25273A72DAAE9F40A4174128 /* SettingsSidebar.swift */,
 				C6DB2BC15BC97B5674C2AF73 /* StepInspector.swift */,
+				E79590848AD9FA342D3E87CD /* ToolAnnotations.swift */,
 				40B35EA3CE2269D1C93CB405 /* ToolForm.swift */,
 				BD716D7DFD5186B8B4247565 /* ToolResult.swift */,
 				8E1BA69E265B351020BE9C22 /* ToolsView.swift */,
@@ -338,6 +344,8 @@
 				008D1E35C1C9DC8BF7662983 /* SettingsSidebar.swift in Sources */,
 				5C7C5002A7C82D6FF18DC893 /* StepInspector.swift in Sources */,
 				76A89C2FBF9FD3BC9FBBCF44 /* Tool.swift in Sources */,
+				FC694F455765298759D95A40 /* ToolAnnotation.swift in Sources */,
+				B04297A9D73F93E4C91566F8 /* ToolAnnotations.swift in Sources */,
 				4DBC14C3F70E8706C71A2019 /* ToolCall.swift in Sources */,
 				342D4BAC15E345D278A117FF /* ToolChecker.swift in Sources */,
 				61005865BE1824867E994C1C /* ToolForm.swift in Sources */,

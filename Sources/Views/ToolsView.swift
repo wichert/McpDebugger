@@ -103,6 +103,7 @@ private struct ToolDetail: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
+                    ToolAnnotationsView(tool: tool)
                     if let draft = runner.drafts[tool.id] {
                         ToolForm(draft: draft) { runner.edit(tool.id, $0) }
                     }
@@ -135,10 +136,6 @@ private struct ToolDetail: View {
                     .help(tool.problem ?? "Call this tool with the arguments below (⌘↩)")
             }
             if let description = tool.description { MarkdownText(description) }
-            if !tool.hints.isEmpty {
-                Text("Server hints: \(tool.hints.joined(separator: ", "))").font(.callout).foregroundStyle(.secondary)
-                    .help("These come from the server and may be wrong.")
-            }
             if let checks = runner.checks[tool.id] { CheckList(checks: checks) }
             if tool.requiresTask {
                 Label("This tool only works as an MCP task, which this app does not support. Expect an error.", systemImage: "info.circle")

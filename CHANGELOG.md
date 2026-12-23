@@ -14,6 +14,7 @@ First version, numbered 0.1.0 in the app.
 - Dynamic client registration and pre-registered clients
 - Token refresh, and an option to ask for `offline_access`
 - Tool list and tool calls, with arguments as a form or as JSON
+- Tool annotations, with what clients assume for hints that are not set
 - Checks on tool definitions, with failures and warnings next to each tool
 - Validation of structured results against the tool's output schema, with every mismatch marked in the output
 - Retry any request, or copy it as a `curl` command
