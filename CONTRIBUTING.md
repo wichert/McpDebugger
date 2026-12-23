@@ -31,6 +31,15 @@ The end-to-end tests start `tools/mock_server.py` themselves and run complete fl
 change how the app handles a server response, add or extend a scenario there and a test in
 `Tests/EndToEndTests.swift`.
 
+### GitHub Actions
+
+Every action is locked to a commit in `.github/workflows/actions.lock`. After adding or updating an action in a
+workflow, update that file with [gh-actions-lock](https://github.com/github/gh-actions-lock) and commit the result:
+
+```bash
+gh actions-lock
+```
+
 ### Pull request titles
 
 Pull requests are squash-merged, and their title becomes the commit message. The changelog and the next version number
