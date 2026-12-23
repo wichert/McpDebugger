@@ -50,6 +50,9 @@ trap 'rm -rf "$contents"' EXIT
 chmod 755 "$contents"
 ditto "$app" "$contents/McpDebugger.app"
 ln -s /Applications "$contents/Applications"
+# How Finder shows the window. See tools/dmg/make_layout.py, which depends on the file names and the volume name.
+cp tools/dmg/background.tiff "$contents/.background.tiff"
+cp tools/dmg/DS_Store "$contents/.DS_Store"
 hdiutil create -volname "MCP Debugger" -srcfolder "$contents" -fs HFS+ -format UDZO -ov "$dmg"
 codesign --sign "$identity" --timestamp "$dmg"
 echo "Created $dmg"
