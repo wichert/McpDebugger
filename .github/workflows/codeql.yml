@@ -15,6 +15,11 @@ on:
 
 permissions: {}
 
+# Only one run at a time. A new run cancels the current one, so the latest code is scanned as soon as possible.
+concurrency:
+  group: codeql
+  cancel-in-progress: true
+
 jobs:
   swift:
     name: Analyze Swift
