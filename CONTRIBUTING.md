@@ -40,6 +40,8 @@ workflow, update that file with [gh-actions-lock](https://github.com/github/gh-a
 gh actions-lock
 ```
 
+A check on the pull request fails if the file is not up to date.
+
 ### Pull request titles
 
 Pull requests are squash-merged, and their title becomes the commit message. The changelog and the next version number
