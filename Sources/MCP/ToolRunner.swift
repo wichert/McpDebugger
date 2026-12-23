@@ -8,6 +8,8 @@ final class ToolRunner {
     private(set) var session: FlowState?
     var selection: Tool.ID?
     private(set) var drafts: [Tool.ID: ToolDraft] = [:]
+    /// What is wrong with the definitions. Tools without problems are not in here.
+    private(set) var checks: [Tool.ID: [Check]] = [:]
     /// The last call of each tool.
     private(set) var calls: [Tool.ID: ToolCall] = [:]
     private(set) var nextID = 1
@@ -23,22 +25,33 @@ final class ToolRunner {
     var isRunning: Bool { runningTool != nil }
     var selectedTool: Tool? { tools.first { $0.id == selection } }
 
+    /// What is wrong with the definition of a tool, and with the result of its last call.
+    func problems(_ id: Tool.ID) -> [Check] {
+        let call = calls[id]
+        let broken = call?.result == nil ? [] : call?.main?.outcome.checks.filter { $0.level == .failure } ?? []
+        return broken + (checks[id] ?? [])
+    }
+
     /// Takes over a finished flow. Input and results stay for tools that did not change.
     func load(_ state: FlowState) {
         let old = Dictionary(uniqueKeysWithValues: tools.map { ($0.id, $0) })
         session = state
+        checks = ToolChecker.check(state.tools, repeatedNames: state.repeatedToolNames)
         nextID = max(nextID, state.listID + 1)
         let unchanged = Set(state.tools.filter { old[$0.id]?.inputSchema == $0.inputSchema }.map(\.id))
         drafts = Dictionary(uniqueKeysWithValues: state.tools.map { tool in
             (tool.id, (unchanged.contains(tool.id) ? drafts[tool.id] : nil) ?? ToolDraft(schema: tool.inputSchema))
         })
-        calls = calls.filter { unchanged.contains($0.key) }
+        // A result was checked against the output schema of that moment.
+        let sameOutput = Set(state.tools.filter { old[$0.id]?.outputSchema == $0.outputSchema }.map(\.id))
+        calls = calls.filter { unchanged.contains($0.key) && sameOutput.contains($0.key) }
         if selectedTool == nil { selection = tools.first?.id }
     }
 
     func clear() {
         task?.cancel()
         session = nil
+        checks = [:]
         drafts = [:]
         calls = [:]
         runningTool = nil

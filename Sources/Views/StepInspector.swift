@@ -140,14 +140,7 @@ struct ExchangeDetail<Extra: View>: View {
     private var checks: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Checks").font(.headline)
-            ForEach(Array(exchange.outcome.checks.enumerated()), id: \.offset) { _, check in
-                Label {
-                    Text(check.text).textSelection(.enabled)
-                } icon: {
-                    Image(systemName: check.symbol).foregroundStyle(check.color)
-                }
-                .labelStyle(.titleAndIcon)
-            }
+            CheckList(checks: exchange.outcome.checks)
             extra
         }
     }
@@ -199,7 +192,30 @@ extension ExchangeDetail where Extra == EmptyView {
     }
 }
 
-private extension Check {
+/// Checks below each other. Starts with the first ones if there are many.
+struct CheckList: View {
+    let checks: [Check]
+    @State private var showAll = false
+    private let limit = 20
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(Array((showAll ? checks : Array(checks.prefix(limit))).enumerated()), id: \.offset) { _, check in
+                Label {
+                    Text(check.text).textSelection(.enabled)
+                } icon: {
+                    Image(systemName: check.symbol).foregroundStyle(check.color)
+                }
+                .labelStyle(.titleAndIcon)
+            }
+            if checks.count > limit {
+                Button(showAll ? "Show fewer" : "Show all \(checks.count.formatted())") { showAll.toggle() }
+            }
+        }
+    }
+}
+
+extension Check {
     var symbol: String {
         switch level {
         case .pass: "checkmark.circle.fill"
@@ -229,11 +245,12 @@ struct CodeBlock: View {
         self.text = Text(verbatim: end < text.endIndex ? text[..<end] + "\n… (shortened for display)" : text)
     }
 
-    /// JSON with colours.
-    init(_ json: JSONValue) {
+    /// JSON with colours, and remarks about the values at some paths.
+    init(_ json: JSONValue, remarks: [String: [String]] = [:]) {
         var result = AttributedString()
-        for (token, part) in json.displayTokens {
+        for (token, part) in json.displayTokens(remarks: remarks) {
             var piece = AttributedString(part)
+            if token == .remark { piece.font = .callout.weight(.medium) }
             piece.foregroundColor = token.color
             result += piece
         }
@@ -258,6 +275,7 @@ private extension JSONValue.Token {
         case .number: .orange.mix(with: .primary, by: 0.25)
         case .literal: .purple
         case .punctuation: .secondary
+        case .remark: .red
         }
     }
 }

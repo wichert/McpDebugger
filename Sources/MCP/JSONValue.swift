@@ -61,9 +61,19 @@ indirect enum JSONValue: Equatable, Sendable {
         }
     }
 
+    // MARK: Paths
+
+    /// How the app writes the place of a member, such as `owner.name` or `["first name"]`.
+    static func path(_ parent: String, member name: String) -> String {
+        let plain = name.allSatisfy { $0.isLetter || $0.isNumber || $0 == "_" || $0 == "-" } && !name.isEmpty
+        return parent + (plain ? (parent.isEmpty ? name : ".\(name)") : "[\(quote(name))]")
+    }
+
+    static func path(_ parent: String, item index: Int) -> String { "\(parent)[\(index)]" }
+
     // MARK: Writing
 
-    enum Token { case key, string, number, literal, punctuation }
+    enum Token { case key, string, number, literal, punctuation, remark }
 
     var compact: String {
         var text = ""
@@ -79,16 +89,33 @@ indirect enum JSONValue: Equatable, Sendable {
     }
 
     /// Indented, for showing on screen. Very long strings and texts are cut, with a remark saying so.
-    var displayText: String { displayTokens.map(\.1).joined() }
+    var displayText: String { displayTokens().map(\.1).joined() }
 
     static let displayLimit = 50_000
     private static let stringLimit = 20_000
 
-    var displayTokens: [(Token, String)] {
+    /// - Parameter remarks: What to say about the values at these paths, at the end of the line where the value starts.
+    func displayTokens(remarks: [String: [String]] = [:]) -> [(Token, String)] {
         var tokens: [(Token, String)] = []
         var size = 0
-        let complete = write(indent: 0) { token, text in
+        var waiting: [String] = []
+        func addRemarks() {
+            guard !waiting.isEmpty else { return }
+            let text = "  ← \(waiting.joined(separator: "; "))"
+            tokens.append((.remark, text))
+            size += text.utf8.count
+            waiting = []
+        }
+        let visit: ((String) -> Void)? = remarks.isEmpty ? nil : { waiting += remarks[$0] ?? [] }
+        let complete = write(indent: 0, visit: visit) { token, text in
             let count = text.utf8.count
+            if token == .punctuation, !waiting.isEmpty, let end = text.firstIndex(of: "\n") {
+                tokens.append((token, String(text[..<end])))
+                addRemarks()
+                tokens.append((token, String(text[end...])))
+                size += count
+                return size < Self.displayLimit
+            }
             if token == .string, count > Self.stringLimit {
                 tokens.append((token, "\(text.prefix(200))… (\(count.formatted()) bytes, shortened for display)\""))
                 size += 250
@@ -98,18 +125,20 @@ indirect enum JSONValue: Equatable, Sendable {
             }
             return size < Self.displayLimit
         }
+        addRemarks()
         if !complete { tokens.append((.punctuation, "\n… (shortened for display)")) }
         return tokens
     }
 
-    /// Emits tokens until done, or until `emit` returns false.
-    private func write(indent: Int?, _ emit: (Token, String) -> Bool) -> Bool {
+    /// Emits tokens until done, or until `emit` returns false. Calls `visit` with the path of each value before writing it.
+    private func write(indent: Int?, path: String = "", visit: ((String) -> Void)? = nil, _ emit: (Token, String) -> Bool) -> Bool {
+        visit?(path)
         func newline(_ level: Int) -> String { indent == nil ? "" : "\n" + String(repeating: "  ", count: level) }
-        func list<T>(_ open: String, _ close: String, _ items: [T], _ item: (T, Int?) -> Bool) -> Bool {
+        func list<T>(_ open: String, _ close: String, _ items: [T], _ item: (T, Int, Int?) -> Bool) -> Bool {
             if items.isEmpty { return emit(.punctuation, open + close) }
             let level = indent.map { $0 + 1 }
             for (index, element) in items.enumerated() {
-                guard emit(.punctuation, (index == 0 ? open : ",") + newline(level ?? 0)), item(element, level) else { return false }
+                guard emit(.punctuation, (index == 0 ? open : ",") + newline(level ?? 0)), item(element, index, level) else { return false }
             }
             return emit(.punctuation, newline(indent ?? 0) + close)
         }
@@ -118,11 +147,14 @@ indirect enum JSONValue: Equatable, Sendable {
         case .bool(let flag): emit(.literal, flag ? "true" : "false")
         case .number(let text): emit(.number, text)
         case .string(let text): emit(.string, Self.quote(text))
-        case .array(let items): list("[", "]", items) { $0.write(indent: $1, emit) }
+        case .array(let items):
+            list("[", "]", items) { item, index, level in
+                item.write(indent: level, path: visit == nil ? "" : Self.path(path, item: index), visit: visit, emit)
+            }
         case .object(let members):
-            list("{", "}", members) { member, level in
+            list("{", "}", members) { member, _, level in
                 emit(.key, Self.quote(member.name)) && emit(.punctuation, level == nil ? ":" : ": ")
-                    && member.value.write(indent: level, emit)
+                    && member.value.write(indent: level, path: visit == nil ? "" : Self.path(path, member: member.name), visit: visit, emit)
             }
         }
     }

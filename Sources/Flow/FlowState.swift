@@ -130,6 +130,8 @@ struct FlowState: Equatable, Sendable {
     var negotiatedVersion: String
 
     var tools: [Tool] = []
+    /// Names that the server gave to more than one tool. Only the first of those is in `tools`.
+    var repeatedToolNames: Set<String> = []
     /// Cursors of the pages fetched so far, in order. The last one is the page to fetch next.
     var toolsCursors: [String] = []
     var toolsCursor: String? { toolsCursors.last }

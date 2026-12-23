@@ -33,6 +33,26 @@ struct ToolUnitTests {
         #expect(value.compact.count > 100_000)
     }
 
+    @Test func remarksAreAtTheEndOfTheLine() throws {
+        let value = try json(#"{"id":"1","tags":["a","b"],"a b":{},"o":{"x":1},"last":2}"#)
+        let remarks = ["": ["root"], "id": ["one", "two"], "tags[1]": ["b"], "tags": ["list"], #"["a b"]"#: ["empty"], "o.x": ["x"], "last": ["end"], "none": ["?"]]
+        #expect(value.displayTokens(remarks: remarks).map(\.1).joined() == """
+            {  ← root
+              "id": "1",  ← one; two
+              "tags": [  ← list
+                "a",
+                "b"  ← b
+              ],
+              "a b": {},  ← empty
+              "o": {
+                "x": 1  ← x
+              },
+              "last": 2  ← end
+            }
+            """)
+        #expect(JSONValue.number("5").displayTokens(remarks: ["": ["bad"]]).map(\.1).joined() == "5  ← bad")
+    }
+
     /// Splits in the middle of characters, lines and line endings.
     @Test func eventStreamInPieces() {
         let stream = Data(": hi\r\ndata: é\r\ndata: b\r\n\r\nid: 1\rdata:c\r\rdata: d\n\ndata: unfinished".utf8)

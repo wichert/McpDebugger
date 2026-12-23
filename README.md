@@ -16,7 +16,9 @@ want to know why.
 - **Find spec violations.** Each step lists what was checked, and explains what is wrong.
 - **Call tools.** Fill in arguments as a form or as JSON, and see results as Markdown, coloured JSON, images
   and audio.
-- **Check structured results** against the tool's output schema.
+- **Check tool definitions.** Names, descriptions, schemas and hints that make a tool hard to use for a model are
+  listed next to the tool.
+- **Check structured results** against the tool's output schema, with every difference marked in the output.
 - **Repeat any request**, or copy it as a `curl` command.
 - **Test token refresh.** The app refreshes access tokens when needed and shows each refresh as its own request.
 - **Use your proxy.** The app follows the macOS proxy settings, so you can combine it with tools such as
@@ -74,10 +76,33 @@ From here you can:
 
 To change the settings, press **Reset** (⌘⌫) first.
 
-### 3. Call tools
+### 3. Check the tools
 
-Once the flow succeeds, switch to **Tools** at the top of the window. Select a tool, fill in its arguments and
-press **Invoke**.
+Once the flow succeeds, switch to **Tools** at the top of the window. The app checks the definition of every tool.
+The number next to a tool says how many problems it has:
+
+![A list of tools with the number of problems next to each, and the warnings for the selected tool](docs/images/tool-checks.png)
+
+Select a tool to read its problems, or point at the number for a summary.
+
+- **Failures** are red. The definition breaks a rule of the MCP specification: a name with characters that are not
+  allowed, two tools with the same name, an input schema that is missing or is not for an object, or an invalid
+  `x-mcp-header`.
+- **Warnings** are orange. The definition is allowed, but may be hard to use for a model:
+  - **Name:** it only has general words such as `get_data`, looks almost the same as another name, or is written in
+    another style than the other names.
+  - **Description:** it is missing, shorter than 8 words, or shares at least half of its words with another one.
+  - **Arguments:** they have no description, it is not clear which ones are required, or an object does not list its
+    properties. A tool without arguments should say so with `additionalProperties: false`.
+  - **Hints:** the name suggests that the tool reads or changes something, but `readOnlyHint` or `destructiveHint`
+    is not set.
+
+These checks come from [Writing effective tools](https://modelcontextprotocol.info/docs/tutorials/writing-effective-tools/).
+The warnings are rules of thumb, so you can have a good reason to ignore one.
+
+### 4. Call tools
+
+Select a tool, fill in its arguments and press **Invoke**.
 
 ![A tool with its arguments as a form, its output schema and its result](docs/images/tool-call.png)
 
@@ -86,6 +111,13 @@ The arguments form is made from the tool's input schema. Switch to **JSON** to w
 Results are shown the way a client could show them. Choose **Raw** to see exactly what the server sent.
 
 ![A result with Markdown, JSON, an image, audio and files](docs/images/tool-result.png)
+
+If the tool has an output schema, the app checks the structured result against it. Every place that does not match is
+listed above the result, and marked in the structured content:
+
+![A result with four differences from the output schema, each marked in red next to the value](docs/images/output-mismatch.png)
+
+These failures also count for the number next to the tool, until you call it again.
 
 > [!WARNING]
 > Tools really run. If a tool changes or deletes something, so does calling it here, and **Retry** does it again.
@@ -105,6 +137,7 @@ Then use one of these as the server URL:
 | `http://127.0.0.1:8900/ok/mcp` | Follows the spec |
 | `http://127.0.0.1:8900/wrongissuer/mcp` | Returns metadata with a different issuer |
 | `http://127.0.0.1:8900/nopkce/mcp` | Does not say that it supports PKCE |
+| `http://127.0.0.1:8900/unclear/mcp` | Has tools that are hard to use for a model |
 | `http://127.0.0.1:8900/shortlived/mcp` | Issues access tokens that expire after 3 seconds |
 
 There are more scenarios at the top of [`tools/mock_server.py`](tools/mock_server.py). The screenshots on this
@@ -135,6 +168,9 @@ issue a refresh token that outlives the login session.
 
 Structured results are checked with JSON Schema 2020-12, 2019-09 (without `$recursiveRef`), draft-07 or draft-06.
 The `format` keyword is not checked, and schemas on other sites are never fetched.
+
+A result that the tool marks as an error (`isError`) is not checked. If a value fits none of the alternatives in an
+`anyOf` or `oneOf`, the app may only say that, without the differences from each alternative.
 
 ## Not supported yet
 

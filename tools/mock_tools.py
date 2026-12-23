@@ -53,6 +53,23 @@ TOOLS = [
     tool("end_session", "Ends the MCP session (2025-11-25)."),
 ]
 
+# Definitions that a model would have trouble with. They cannot be called.
+UNCLEAR_TOOLS = [
+    tool("tickets_search", "Search the support tickets by words in their text. Use tickets_get if you know the number.",
+         {"text": {"type": "string", "description": "Words to look for"}}, ["text"], annotations={"readOnlyHint": True}),
+    tool("tickets_get", "Get one of the support tickets if you know the number. Use tickets_search to look for words in the text.",
+         {"number": {"type": "integer", "description": "Ticket number"}}, ["number"], annotations={"readOnlyHint": True}),
+    tool("get_data", "Gets data.", {"id": {"type": "string"}, "options": {"type": "object"}}),
+    {"name": "delete", "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}}}},
+    tool("ticketsGet", "Fetches a single ticket together with all of its comments and attachments.",
+         {"number": {"type": "integer", "description": "Ticket number"}}, ["number"], annotations={"readOnlyHint": True}),
+    tool("weekly report!", "Writes a summary of all tickets that were closed in the last seven days.",
+         schema={"additionalProperties": False}),
+    {"name": "users_find", "description": "Finds people by name or email address, for use as the owner of a ticket.",
+     "inputSchema": None, "annotations": {"readOnlyHint": True}},
+    tool("tickets_search", "A second tool with a name that is taken already."),
+]
+
 MARKDOWN = """# Weekly report
 
 Everything is **fine**, see the [dashboard](https://example.com/).

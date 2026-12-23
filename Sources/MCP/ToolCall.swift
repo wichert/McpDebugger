@@ -25,8 +25,12 @@ struct ToolResult: Equatable, Sendable {
     var content: [JSONValue] { raw["content"]?.array ?? [] }
     var structured: JSONValue? { raw["structuredContent"] }
 
-    init(_ raw: JSONValue) {
+    /// Where the structured content differs from the tool's output schema.
+    let mismatches: [SchemaValidator.Problem]
+
+    init(_ raw: JSONValue, mismatches: [SchemaValidator.Problem] = []) {
         self.raw = raw
+        self.mismatches = mismatches
         rawText = raw.displayText
     }
 
@@ -66,29 +70,34 @@ struct ToolResult: Equatable, Sendable {
         }
         outcome.pass("The server returned a result")
         if result["content"]?.array == nil { outcome.fail("The result has no content list.") }
+        var mismatches: [SchemaValidator.Problem] = []
         let isError = result["isError"]?.bool ?? false
         if isError { outcome.warn("The tool reports an error (isError).") }
         if let structured = result["structuredContent"] {
             if state.config.version == .v2025, structured.members == nil {
                 outcome.fail("structuredContent must be an object in 2025-11-25.")
             }
-            if let schema = tool.outputSchema, !isError { validate(structured, schema, &outcome) }
+            if let schema = tool.outputSchema, !isError { mismatches = validate(structured, schema, &outcome) }
         } else if tool.outputSchema != nil, !isError {
             outcome.fail("The tool has an output schema, but the result has no structuredContent.")
         }
-        return (outcome, ToolResult(result))
+        return (outcome, ToolResult(result, mismatches: mismatches))
     }
 
-    private static func validate(_ value: JSONValue, _ schema: JSONValue, _ outcome: inout Outcome) {
+    /// Returns every difference. The outcome only has the first ones if there are extremely many.
+    private static func validate(_ value: JSONValue, _ schema: JSONValue, _ outcome: inout Outcome) -> [SchemaValidator.Problem] {
         do {
-            let problems = try SchemaValidator.problems(with: value, schema: schema)
+            // Different parts of a schema can find the same problem.
+            var seen: Set<SchemaValidator.Problem> = []
+            let problems = try SchemaValidator.problems(with: value, schema: schema).filter { seen.insert($0).inserted }
             if problems.isEmpty { outcome.pass("structuredContent matches the output schema") }
-            let limit = 20
+            let limit = 1000
             for problem in problems.prefix(limit) {
                 let separator = problem.path.isEmpty || problem.path.hasPrefix("[") ? "" : "."
                 outcome.fail("structuredContent\(separator)\(problem.path): \(problem.text)")
             }
             if problems.count > limit { outcome.fail("… and \(problems.count - limit) more differences from the output schema") }
+            return problems
         } catch SchemaValidator.Failure.invalidSchema(let reason) {
             outcome.fail("The output schema cannot be used. \(reason)")
         } catch SchemaValidator.Failure.unsupported(let reason) {
@@ -96,6 +105,7 @@ struct ToolResult: Equatable, Sendable {
         } catch {
             outcome.warn("structuredContent was not checked. \(error.localizedDescription)")
         }
+        return []
     }
 
     private static let needsInput = "This tool needs input during the call, which is not supported yet."

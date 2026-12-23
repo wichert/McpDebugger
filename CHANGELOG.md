@@ -14,6 +14,7 @@ First version, numbered 0.1.0 in the app.
 - Dynamic client registration and pre-registered clients
 - Token refresh, and an option to ask for `offline_access`
 - Tool list and tool calls, with arguments as a form or as JSON
-- Validation of structured results against the tool's output schema
+- Checks on tool definitions, with failures and warnings next to each tool
+- Validation of structured results against the tool's output schema, with every mismatch marked in the output
 - Retry any request, or copy it as a `curl` command
 - Mock MCP server for trying out the app and for the tests

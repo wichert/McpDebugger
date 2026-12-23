@@ -53,15 +53,42 @@ struct ToolsView: View {
                     Spacer(minLength: 0)
                     if runner.runningTool == tool.id {
                         ProgressView().controlSize(.small)
-                    } else if let problem = tool.problem {
-                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                            .accessibilityLabel("Cannot be used")
-                            .help(problem)
+                    } else {
+                        CheckBadge(checks: runner.problems(tool.id))
                     }
                 }
                 .help(tool.name)
             }
         }
+    }
+}
+
+/// The number of problems of a tool, in the colour of the worst one.
+private struct CheckBadge: View {
+    let checks: [Check]
+
+    var body: some View {
+        if let worst = checks.first(where: { $0.level == .failure }) ?? checks.first {
+            HStack(spacing: 3) {
+                Text(checks.count.formatted()).font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+                Image(systemName: worst.symbol).foregroundStyle(worst.color)
+            }
+            .help(summary)
+            .accessibilityElement()
+            .accessibilityLabel(label)
+        }
+    }
+
+    private var summary: String {
+        let limit = 10
+        let lines = checks.prefix(limit).map { "• \($0.text)" } + (checks.count > limit ? ["… and \(checks.count - limit) more"] : [])
+        return lines.joined(separator: "\n")
+    }
+
+    private var label: String {
+        let failures = checks.count { $0.level == .failure }
+        let counts = [(failures, "failure"), (checks.count - failures, "warning")]
+        return counts.filter { $0.0 > 0 }.map { "\($0) \($1)\($0 == 1 ? "" : "s")" }.joined(separator: ", ")
     }
 }
 
@@ -112,10 +139,7 @@ private struct ToolDetail: View {
                 Text("Server hints: \(tool.hints.joined(separator: ", "))").font(.callout).foregroundStyle(.secondary)
                     .help("These come from the server and may be wrong.")
             }
-            if let problem = tool.problem {
-                Label("\(problem) The MCP spec does not allow clients to use such a tool.", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
-            }
+            if let checks = runner.checks[tool.id] { CheckList(checks: checks) }
             if tool.requiresTask {
                 Label("This tool only works as an MCP task, which this app does not support. Expect an error.", systemImage: "info.circle")
                     .foregroundStyle(.secondary)
@@ -154,12 +178,8 @@ private struct ToolDetail: View {
                         Text("Running…").foregroundStyle(.secondary)
                     }
                 }
-                ForEach(Array(exchange.outcome.checks.filter { $0.level == .failure || (call.result == nil && $0.level == .note) }.enumerated()),
-                        id: \.offset) { _, check in
-                    Label(check.text, systemImage: check.level == .failure ? "xmark.octagon.fill" : "info.circle")
-                        .foregroundStyle(check.level == .failure ? .red : .secondary)
-                        .textSelection(.enabled)
-                }
+                CheckList(checks: exchange.outcome.checks.filter { $0.level == .failure || (call.result == nil && $0.level == .note) })
+                    .id(call.id)
             }
             if let result = call.result {
                 if showRaw { CodeBlock(result.rawText) } else { ToolResultView(result: result).id(call.id) }

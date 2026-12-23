@@ -129,7 +129,7 @@ struct SchemaForm: Equatable, Sendable {
 
     /// Follows local references and unwraps "X or null", keeping the description and default
     /// that stand next to them.
-    private static func resolve(_ schema: JSONValue, root: JSONValue, depth: Int = 0) -> JSONValue {
+    static func resolve(_ schema: JSONValue, root: JSONValue, depth: Int = 0) -> JSONValue {
         guard depth < 16, let members = schema.members else { return schema }
         func merge(_ target: JSONValue, without key: String) -> JSONValue {
             let own = members.filter { $0.name != key }

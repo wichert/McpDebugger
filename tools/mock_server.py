@@ -16,6 +16,7 @@ The server URL is http://127.0.0.1:<port>/<scenario>/mcp. Scenarios:
     paged         the tool list comes in pages of four
     shortlived    access tokens expire after 3 seconds
     norefresh     no refresh tokens
+    unclear       tools with names, descriptions and schemas that are hard to use for a model
     offline       protected resource metadata lists offline_access, which servers should not do
 
 Refresh tokens are replaced on every use, and an old one is refused. The expire_token tool makes the
@@ -36,7 +37,7 @@ from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
 import mock_tools
 
 SCENARIOS = ["ok", "nopkce", "wrongissuer", "wrongiss", "nochallenge", "redirect", "sse", "open", "paged",
-             "shortlived", "norefresh", "offline"]
+             "shortlived", "norefresh", "offline", "unclear"]
 clients = {"static-client": {"secret": "static-secret", "redirect_uris": None, "grant_types": ["authorization_code", "refresh_token"]}}
 codes, sessions = {}, {}  # A session maps to the request IDs it has used.
 tokens = {}  # Access token: (scenario, expiry time).
@@ -225,7 +226,7 @@ class Handler(BaseHTTPRequestHandler):
         if method == "tools/list":
             start = int(params.get("cursor", 0))
             end = start + 4 if scenario == "paged" else None
-            result["tools"] = mock_tools.TOOLS[start:end]
+            result["tools"] = mock_tools.UNCLEAR_TOOLS if scenario == "unclear" else mock_tools.TOOLS[start:end]
             if end and end < len(mock_tools.TOOLS):
                 result["nextCursor"] = str(end)
         if method == "tools/call":

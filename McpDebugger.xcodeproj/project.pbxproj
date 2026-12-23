@@ -17,12 +17,14 @@
 		253CB9A5059DA536B3016D8A /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DB46A2BA36592E18626769F /* HTTPClient.swift */; };
 		25E614FF867B81976A6C9E29 /* Discovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D633DEBC78FE17E6AB40CA /* Discovery.swift */; };
 		292894D24EE06188AE644382 /* CallbackListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = F535E0E0A3AD2DD39591953C /* CallbackListener.swift */; };
+		342D4BAC15E345D278A117FF /* ToolChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 053027F39A73342258AB865D /* ToolChecker.swift */; };
 		487935EB866D94C0CDD14E5E /* SequenceDiagram.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD4FE8D0C78CB7C41934028 /* SequenceDiagram.swift */; };
 		4A40252B333A2BEA91037781 /* McpDebuggerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E2060DC239A207982BBF635 /* McpDebuggerApp.swift */; };
 		4DBC14C3F70E8706C71A2019 /* ToolCall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F460FDA4E11A148D0CCC9A9 /* ToolCall.swift */; };
 		5C7C5002A7C82D6FF18DC893 /* StepInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DB2BC15BC97B5674C2AF73 /* StepInspector.swift */; };
 		5CDE8E4D2010F1D825B64F9E /* FlowRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB014936DAF437DE8721F34 /* FlowRunner.swift */; };
 		61005865BE1824867E994C1C /* ToolForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40B35EA3CE2269D1C93CB405 /* ToolForm.swift */; };
+		6A13EE968383BE9BF883C6CC /* ToolCheckerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF63E20C433373FF054D74C /* ToolCheckerTests.swift */; };
 		722F70BCE640DBF235DB33A4 /* UnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107E423117532B4B21FC43E3 /* UnitTests.swift */; };
 		76A89C2FBF9FD3BC9FBBCF44 /* Tool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD29CE3A8EE678691B9E00E /* Tool.swift */; };
 		84F06D73B93F5F89CE54120B /* FlowState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7CD174F642C5E454FB3C6D9 /* FlowState.swift */; };
@@ -57,6 +59,7 @@
 
 /* Begin PBXFileReference section */
 		046AA4FAECB8220619375552 /* McpDebuggerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = McpDebuggerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		053027F39A73342258AB865D /* ToolChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolChecker.swift; sourceTree = "<group>"; };
 		0FB014936DAF437DE8721F34 /* FlowRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowRunner.swift; sourceTree = "<group>"; };
 		107E423117532B4B21FC43E3 /* UnitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitTests.swift; sourceTree = "<group>"; };
 		10EC7B26501F1AC394F027E9 /* SchemaValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemaValidator.swift; sourceTree = "<group>"; };
@@ -84,6 +87,7 @@
 		9217BC8173B16F7E3DF94BC6 /* OutputSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputSchema.swift; sourceTree = "<group>"; };
 		B2A81D3131992AD5F4565FD8 /* EndToEndTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndToEndTests.swift; sourceTree = "<group>"; };
 		B4F901C8D9D094F93DCCE970 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		BBF63E20C433373FF054D74C /* ToolCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolCheckerTests.swift; sourceTree = "<group>"; };
 		BD716D7DFD5186B8B4247565 /* ToolResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolResult.swift; sourceTree = "<group>"; };
 		BFFE1B2891A548544D55C881 /* FlowMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowMachine.swift; sourceTree = "<group>"; };
 		C298F0EF5FF9876E64FDCE18 /* McpDebugger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = McpDebugger.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -104,6 +108,7 @@
 				B2A81D3131992AD5F4565FD8 /* EndToEndTests.swift */,
 				7034D68A9EFD5EC93DFF12B4 /* SchemaOutlineTests.swift */,
 				E0A8CD3577E814989A66D46C /* SchemaValidatorTests.swift */,
+				BBF63E20C433373FF054D74C /* ToolCheckerTests.swift */,
 				4BD23F65D3BC87225578F9E6 /* ToolUnitTests.swift */,
 				107E423117532B4B21FC43E3 /* UnitTests.swift */,
 			);
@@ -163,6 +168,7 @@
 				10EC7B26501F1AC394F027E9 /* SchemaValidator.swift */,
 				8BD29CE3A8EE678691B9E00E /* Tool.swift */,
 				3F460FDA4E11A148D0CCC9A9 /* ToolCall.swift */,
+				053027F39A73342258AB865D /* ToolChecker.swift */,
 				4220F1824C3EE9ECDE880690 /* ToolRunner.swift */,
 			);
 			path = MCP;
@@ -333,6 +339,7 @@
 				5C7C5002A7C82D6FF18DC893 /* StepInspector.swift in Sources */,
 				76A89C2FBF9FD3BC9FBBCF44 /* Tool.swift in Sources */,
 				4DBC14C3F70E8706C71A2019 /* ToolCall.swift in Sources */,
+				342D4BAC15E345D278A117FF /* ToolChecker.swift in Sources */,
 				61005865BE1824867E994C1C /* ToolForm.swift in Sources */,
 				9F56E0F196545F32C96B2FCF /* ToolResult.swift in Sources */,
 				01C38FD496E97AA1B7BDE26B /* ToolRunner.swift in Sources */,
@@ -347,6 +354,7 @@
 				CC87CA79F7D036920A5A459D /* EndToEndTests.swift in Sources */,
 				02BA90C897219CE55D931C84 /* SchemaOutlineTests.swift in Sources */,
 				9AC9B1C3EF1DDE8BBC2D9D78 /* SchemaValidatorTests.swift in Sources */,
+				6A13EE968383BE9BF883C6CC /* ToolCheckerTests.swift in Sources */,
 				8B2BA89BE5F877AC0A3E0018 /* ToolUnitTests.swift in Sources */,
 				722F70BCE640DBF235DB33A4 /* UnitTests.swift in Sources */,
 			);

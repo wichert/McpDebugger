@@ -11,7 +11,7 @@ struct ToolResultView: View {
             ForEach(Array(result.content.enumerated()), id: \.offset) { _, block in ContentBlock(block: block) }
             if let structured = result.structured {
                 Text("Structured content").font(.callout).foregroundStyle(.secondary)
-                CodeBlock(structured)
+                CodeBlock(structured, remarks: Dictionary(grouping: result.mismatches, by: \.location).mapValues { $0.map(\.remark) })
             }
             if result.content.isEmpty, result.structured == nil {
                 Text("The result is empty.").foregroundStyle(.secondary)

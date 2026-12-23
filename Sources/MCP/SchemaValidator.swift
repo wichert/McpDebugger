@@ -5,9 +5,19 @@ import Foundation
 /// References to other documents are never fetched, as MCP requires. `format` is not checked,
 /// because JSON Schema treats it as information only.
 final class SchemaValidator {
-    struct Problem: Equatable, Sendable {
+    struct Problem: Hashable, Sendable {
         var path: String
         var text: String
+        /// The path of the object, if this is about a property that it lacks.
+        var absentFrom: String?
+
+        /// The value to show the problem at.
+        var location: String { absentFrom ?? path }
+        /// What to say there.
+        var remark: String {
+            guard let absentFrom else { return text }
+            return "\(path.dropFirst(absentFrom.count).trimmingPrefix(".")): \(text)"
+        }
     }
 
     /// Why a value could not be checked at all.
@@ -44,14 +54,13 @@ final class SchemaValidator {
 
         func member(_ name: String) -> Place {
             var copy = self
-            let plain = name.allSatisfy { $0.isLetter || $0.isNumber || $0 == "_" || $0 == "-" } && !name.isEmpty
-            copy.path += plain ? (path.isEmpty ? name : ".\(name)") : "[\(JSONValue.string(name).compact)]"
+            copy.path = JSONValue.path(path, member: name)
             return copy
         }
 
         func item(_ index: Int) -> Place {
             var copy = self
-            copy.path += "[\(index)]"
+            copy.path = JSONValue.path(path, item: index)
             return copy
         }
     }
@@ -314,7 +323,7 @@ final class SchemaValidator {
         func require(_ names: JSONValue, _ key: String, _ reason: String = "") throws {
             guard let list = names.array else { throw Failure.invalidSchema("\(key) must be a list of property names.") }
             for name in list.compactMap(\.string) where object[name] == nil {
-                verdict.problems.append(Problem(path: place.member(name).path, text: "required\(reason), but missing"))
+                verdict.problems.append(Problem(path: place.member(name).path, text: "required\(reason), but missing", absentFrom: place.path))
             }
         }
         func map(_ key: String) throws -> [JSONValue.Member] {

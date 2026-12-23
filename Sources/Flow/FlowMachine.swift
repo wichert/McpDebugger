@@ -514,6 +514,7 @@ enum FlowMachine {
             }
             guard !state.tools.contains(where: { $0.name == tool.name }) else {
                 outcome.warn("Skipped a second tool with the name \(tool.name).")
+                state.repeatedToolNames.insert(tool.name)
                 continue
             }
             if let problem = tool.problem { outcome.warn("\(tool.name) cannot be used. \(problem)") }

@@ -233,6 +233,22 @@ final class EndToEndTests {
         #expect(runner.pane == .authorization && runner.tools.tools.isEmpty && runner.tools.calls.isEmpty)
     }
 
+    @Test func toolDefinitionsAreChecked() async throws {
+        let runner = await toolRunner("unclear")
+        func levels(_ name: String) -> [Check.Level] { runner.tools.checks[name]?.map(\.level) ?? [] }
+        #expect(runner.tools.tools.count == 7)
+        #expect(levels("tickets_search") == [.failure, .warning])
+        #expect(levels("tickets_get") == [.warning, .warning])
+        #expect(levels("get_data") == [.warning, .warning, .warning, .warning, .warning])
+        #expect(levels("delete") == [.warning, .warning, .warning, .warning, .warning])
+        #expect(levels("ticketsGet") == [.warning, .warning])
+        #expect(levels("weekly report!") == [.failure])
+        #expect(levels("users_find") == [.failure])
+        runner.retry(runner.steps[0].id)
+        await runner.settle()
+        #expect(runner.tools.checks.isEmpty)
+    }
+
     @Test(arguments: ProtocolVersion.allCases, ["ok", "sse"])
     func invokeTool(version: ProtocolVersion, scenario: String) async throws {
         let runner = await toolRunner(scenario, version)
@@ -280,6 +296,9 @@ final class EndToEndTests {
             #"structuredContent.tags[1]: must be one of ["a","b"], got "c""#,
             "structuredContent.extra: not in the schema, which allows no other properties",
         ])
+        #expect(wrong.result?.mismatches.map(\.location) == ["", "id", "tags[1]", "extra"])
+        #expect(runner.tools.problems("wrong_output").filter { $0.level == .failure }.count == 4)
+        #expect(runner.tools.problems("create_ticket").allSatisfy { $0.level == .warning })
         let external = try await call(runner, "external_schema")
         #expect(problems(external).contains("must not fetch"))
     }

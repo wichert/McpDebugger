@@ -65,6 +65,30 @@ struct SchemaValidatorTests {
         }
     }
 
+    @Test func missingPropertiesAreShownAtTheirObject() throws {
+        let value: JSONValue = ["owner": [:], "id": "1"]
+        let schema = try #require(JSONValue(parsing: #"{"required": ["name"], "properties": {"owner": {"required": ["e mail", "name"]}, "id": {"type": "integer"}}}"#))
+        let found = try SchemaValidator.problems(with: value, schema: schema)
+        #expect(found.map(\.location) == ["", "owner", "owner", "id"])
+        #expect(found.map(\.remark) == ["name: required, but missing", #"["e mail"]: required, but missing"#, "name: required, but missing", "expected integer, got string"])
+    }
+
+    @Test func everyMismatchIsReported() throws {
+        let items = (0..<300).map { JSONValue.object([.init(name: "id", value: $0 % 2 == 0 ? .string("\($0)") : .number("\($0)"))]) }
+        let schema = try #require(JSONValue(parsing: ##"{"type": "object", "properties": {"rows": {"items": {"allOf": [{"$ref": "#/$defs/Row"}, {"$ref": "#/$defs/Row"}]}}}, "$defs": {"Row": {"properties": {"id": {"type": "integer"}}}}}"##))
+        let tool = try #require(Tool(["name": "t", "inputSchema": ["type": "object"], "outputSchema": schema], version: .v2025))
+        var config = FlowConfig()
+        config.serverURL = "https://mcp.example.com/mcp"
+        config.version = .v2025
+        let state = try #require(FlowState(config: config))
+        let reply: JSONValue = ["jsonrpc": "2.0", "id": 1, "result": ["content": [], "structuredContent": ["rows": .array(items)]]]
+        let response = HTTPResponseRecord(status: 200, headers: [Parameter("Content-Type", "application/json")], body: reply.compact)
+        let (outcome, result) = ToolResult.read(response, id: 1, tool: tool, state: state)
+        let expected = stride(from: 0, to: 300, by: 2).map { "rows[\($0)].id" }
+        #expect(result?.mismatches.map(\.path) == expected)
+        #expect(outcome.checks.filter { $0.level == .failure }.map(\.text) == expected.map { "structuredContent.\($0): expected integer, got string" })
+    }
+
     @Test func largeResult() throws {
         let item: JSONValue = ["id": 1, "name": "x", "tags": ["a", "b"], "score": .number("1.5")]
         let schema = #"{"items": {"type": "object", "required": ["id"], "properties": {"id": {"type": "integer"}, "name": {"type": "string"}, "tags": {"items": {"type": "string"}}, "score": {"minimum": 0}}}}"#
