@@ -3,7 +3,7 @@ import SwiftUI
 /// Lists the annotations of a tool, and what clients assume for the hints that are missing.
 struct ToolAnnotationsView: View {
     let tool: Tool
-    @State private var isExpanded = true
+    @State private var isExpanded = false
 
     var body: some View {
         DisclosureGroup(isExpanded: $isExpanded) {
