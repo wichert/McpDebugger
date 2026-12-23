@@ -82,9 +82,10 @@ own Developer ID certificate.
 
 ### Update signing key
 
-The app updates itself with [Sparkle](https://sparkle-project.org). The feed and the dmg are signed with a key of our own,
-next to the Developer ID signature of the dmg. The public half is `UPDATE_PUBLIC_KEY` in `project.yml`, and the private half is the secret
-`SPARKLE_PRIVATE_KEY`. Building a dmg fails without the first, and making the feed fails if they do not belong together.
+The app updates itself with [Sparkle](https://sparkle-project.org). The feed and the dmg are signed with a key of our
+own, next to the Developer ID signature of the dmg. The public half is `UPDATE_PUBLIC_KEY` in `project.yml`, and the
+private half is the secret `SPARKLE_PRIVATE_KEY`. Building a dmg fails without the first, and making the feed fails if
+they do not belong together.
 
 To make the key, build the app once and run:
 
@@ -109,14 +110,11 @@ rm sparkle.key
 
 Releases need these settings in GitHub:
 
-- **Actions → General:** allow GitHub Actions to create and approve pull requests.
 - **General → Pull Requests:** only allow squash merging, with the pull request title as the default message.
 - **General → Releases:** enable release immutability.
-- Do not make the title check required. It does not run for the release pull request, because GitHub does not start
-  workflows for pull requests that were made by a workflow.
 
 They also need an environment called `release`, under **Environments**. Only allow the `main` branch to deploy to it, so
-that workflows on other branches cannot read the signing secrets. Add these as environment secrets, not as repository
+that workflows on other branches cannot read the secrets. Add these as environment secrets, not as repository
 secrets:
 
 | Secret | Value |
@@ -127,6 +125,27 @@ secrets:
 | `NOTARY_KEY_ID` | ID of that key |
 | `NOTARY_ISSUER_ID` | Issuer ID of the App Store Connect team |
 | `SPARKLE_PRIVATE_KEY` | Private half of the [update signing key](#update-signing-key) |
+| `RELEASE_PLEASE_TOKEN` | [Token](#release-token) that makes the release pull request, the tag and the draft release |
+
+### Release token
+
+release-please uses a personal access token, because checks on pull requests that were made with the token of a workflow
+[only run after approval](https://docs.github.com/en/actions/concepts/security/github_token). Make a
+[fine-grained token](https://github.com/settings/personal-access-tokens/new) with access to only this repository, and
+these repository permissions:
+
+- **Contents:** read and write
+- **Issues:** read and write, for the labels on the pull request
+- **Pull requests:** read and write
+
+Then store it in GitHub. This asks for the token:
+
+```bash
+gh secret set RELEASE_PLEASE_TOKEN --env release
+```
+
+When the token expires, "Update release pull request" fails after every merge. Make a new token, store it the same way
+and rerun the failed job.
 
 ## Where things are
 

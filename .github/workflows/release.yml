@@ -10,18 +10,20 @@ jobs:
   release-please:
     name: Update release pull request
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
+    # Has the token, and only allows the main branch to use it.
+    environment:
+      name: release
+      deployment: false
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - uses: googleapis/release-please-action@v5.0.4
         id: release
+        with:
+          # With GITHUB_TOKEN, the checks on the release pull request would wait for approval.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
 
-  # This has to be in the same workflow: tags made with GITHUB_TOKEN do not start other workflows.
   dmg:
     name: Build dmg
     needs: release-please
