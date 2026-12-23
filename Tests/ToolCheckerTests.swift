@@ -33,6 +33,10 @@ struct ToolCheckerTests {
         (#"{"inputSchema": null}"#, "fail: inputSchema is missing."),
         (#"{"inputSchema": []}"#, "fail: inputSchema must be an object, not array."),
         (#"{"inputSchema": {"additionalProperties": false}}"#, "fail: inputSchema must have type"),
+        (#"{"annotations": {"readOnlyHint": "true"}}"#, "fail: The annotation readOnlyHint must be true or false, not string."),
+        (#"{"annotations": {"readOnlyHint": true, "openWorldHint": null}}"#, "fail: The annotation openWorldHint must be true or false, not null."),
+        (#"{"annotations": {"readOnlyHint": true, "title": 5}}"#, "fail: The annotation title must be a string, not number."),
+        (#"{"name": "echo", "annotations": []}"#, "fail: The annotations must be an object, not array."),
         (#"{"name": "get_data"}"#, "warn: The name does not say"),
         (#"{"name": "search"}"#, "warn: The name does not say"),
         (#"{"description": null}"#, "warn: There is no description"),
@@ -52,6 +56,10 @@ struct ToolCheckerTests {
     func problem(changes: String, expected: String) throws {
         let found = problems(try tool(changes))
         #expect(found.count == 1 && found[0].hasPrefix(expected), "\(found)")
+    }
+
+    @Test func everyInvalidAnnotationCounts() throws {
+        #expect(problems(try tool(#"{"annotations": {"readOnlyHint": 1, "idempotentHint": "no", "vendor": 5}}"#)).count == 2)
     }
 
     @Test(arguments: [

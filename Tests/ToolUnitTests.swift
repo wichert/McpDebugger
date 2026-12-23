@@ -172,9 +172,9 @@ struct ToolUnitTests {
     @Test func invalidAnnotations() throws {
         let list = try annotations(#"{"readOnlyHint": "true", "idempotentHint": null, "title": 5}"#)
         #expect(list.filter { $0.hasSuffix("(invalid)") } == [
-            "readOnlyHint=\"true\": Should be true or false (invalid)",
-            "idempotentHint=null: Should be true or false (invalid)",
-            "title=5: Should be a string (invalid)",
+            "readOnlyHint=\"true\": Must be true or false (invalid)",
+            "idempotentHint=null: Must be true or false (invalid)",
+            "title=5: Must be a string (invalid)",
         ])
     }
 

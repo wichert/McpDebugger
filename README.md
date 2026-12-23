@@ -86,8 +86,8 @@ The number next to a tool says how many problems it has:
 Select a tool to read its problems, or point at the number for a summary.
 
 - **Failures** are red. The definition breaks a rule of the MCP specification: a name with characters that are not
-  allowed, two tools with the same name, an input schema that is missing or is not for an object, or an invalid
-  `x-mcp-header`.
+  allowed, two tools with the same name, an input schema that is missing or is not for an object, an annotation
+  of the wrong type, or an invalid `x-mcp-header`.
 - **Warnings** are orange. The definition is allowed, but may be hard to use for a model:
   - **Name:** it only has general words such as `get_data`, looks almost the same as another name, or is written in
     another style than the other names.

@@ -30,6 +30,17 @@ extension Tool {
         Hint(name: "openWorldHint", assumed: true, yes: "Works with the outside world, such as the web", no: "Works in a closed domain"),
     ]
 
+    /// Which annotations have another type than the spec asks for.
+    var annotationProblems: [String] {
+        if let annotations, annotations != .null, annotations.members == nil {
+            return ["The annotations must be an object, not \(annotations.typeName)."]
+        }
+        return annotationList.filter(\.isInvalid).map { annotation in
+            let expected = annotation.name == "title" ? "a string" : "true or false"
+            return "The annotation \(annotation.name) must be \(expected), not \(annotation.value?.typeName ?? "null")."
+        }
+    }
+
     /// The hints from the spec, whether the server sent them or not, and then everything else it sent.
     var annotationList: [ToolAnnotation] {
         let readOnly = annotations?["readOnlyHint"]?.bool ?? false
@@ -38,13 +49,13 @@ extension Tool {
             let invalid = value != nil && value?.bool == nil
             let meaning = readOnly && hint.onlyForWriting ? "Has no meaning for a tool that only reads"
                 : value?.bool ?? hint.assumed ? hint.yes : hint.no
-            return ToolAnnotation(name: hint.name, value: value, meaning: invalid ? "Should be true or false" : meaning, isInvalid: invalid)
+            return ToolAnnotation(name: hint.name, value: value, meaning: invalid ? "Must be true or false" : meaning, isInvalid: invalid)
         }
         let others = (annotations?.members ?? []).filter { member in !Self.hints.contains { $0.name == member.name } }
         return hints + others.map { member in
             guard member.name == "title" else { return ToolAnnotation(name: member.name, value: member.value, meaning: nil) }
             let invalid = member.value.string == nil
-            return ToolAnnotation(name: member.name, value: member.value, meaning: invalid ? "Should be a string" : "Name to show to people", isInvalid: invalid)
+            return ToolAnnotation(name: member.name, value: member.value, meaning: invalid ? "Must be a string" : "Name to show to people", isInvalid: invalid)
         }
     }
 }

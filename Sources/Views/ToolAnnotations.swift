@@ -7,21 +7,28 @@ struct ToolAnnotationsView: View {
 
     var body: some View {
         DisclosureGroup(isExpanded: $isExpanded) {
-            VStack(alignment: .leading, spacing: 8) {
-                if let annotations = tool.annotations, annotations.members == nil, annotations != .null {
-                    Label("The annotations should be an object, not \(annotations.typeName).", systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
-                }
-                table
-                    .padding(10)
-                    .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 6))
-            }
-            .font(.callout)
-            .textSelection(.enabled)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, 12)
+            table
+                .padding(10)
+                .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 6))
+                .font(.callout)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 12)
         } label: {
-            Text("Annotations").font(.headline).help("These come from the server and may be wrong.")
+            HStack(spacing: 6) {
+                Text("Annotations").font(.headline).help("These come from the server and may be wrong.")
+                if !isExpanded { marker }
+            }
+        }
+    }
+
+    /// Says that there is something wrong inside.
+    @ViewBuilder private var marker: some View {
+        let problems = tool.annotationProblems.map { Check(level: .failure, text: $0) }
+        if let first = problems.first {
+            Image(systemName: first.symbol).foregroundStyle(first.color)
+                .help(problems.map(\.text).joined(separator: "\n"))
+                .accessibilityLabel("Has problems")
         }
     }
 
@@ -39,7 +46,7 @@ struct ToolAnnotationsView: View {
                     Text(annotation.name).font(.callout.monospaced().weight(.medium))
                     value(annotation)
                     Text(annotation.meaning ?? "Not in the MCP specification")
-                        .foregroundStyle(annotation.isInvalid ? AnyShapeStyle(.orange)
+                        .foregroundStyle(annotation.isInvalid ? AnyShapeStyle(.red)
                             : annotation.value == nil || annotation.meaning == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
                 }
             }

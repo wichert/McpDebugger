@@ -50,6 +50,7 @@ enum ToolChecker {
             } else if tool.inputSchema["type"]?.string != "object" {
                 fail(tool, "inputSchema must have type \"object\".")
             }
+            tool.annotationProblems.forEach { fail(tool, $0) }
 
             let parts = tokens(tool.name)
             let similar = parts.isEmpty ? [] : (sameName[parts.joined()] ?? []).map(\.name).filter { $0 != tool.name }
