@@ -19,6 +19,7 @@ settings:
 targets:
   McpDebugger:
     type: application
+    productName: MCP Debugger
     platform: macOS
     sources: [Sources]
     dependencies:
@@ -26,6 +27,8 @@ targets:
     settings:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_MODULE_NAME: McpDebugger
+        PRODUCT_NAME: MCP Debugger
         # Only tools/build_dmg.sh sets the feed, so that other builds do not replace themselves with a release.
         UPDATE_FEED_URL: ""
         # Public half of the key that signs updates. See "Update signing key" in CONTRIBUTING.md.

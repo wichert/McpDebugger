@@ -17,7 +17,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1146E62C7FDBA0650467947E"
-               BuildableName = "McpDebugger.app"
+               BuildableName = "MCP Debugger.app"
                BlueprintName = "McpDebugger"
                ReferencedContainer = "container:McpDebugger.xcodeproj">
             </BuildableReference>
@@ -48,7 +48,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1146E62C7FDBA0650467947E"
-            BuildableName = "McpDebugger.app"
+            BuildableName = "MCP Debugger.app"
             BlueprintName = "McpDebugger"
             ReferencedContainer = "container:McpDebugger.xcodeproj">
          </BuildableReference>
@@ -91,7 +91,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1146E62C7FDBA0650467947E"
-            BuildableName = "McpDebugger.app"
+            BuildableName = "MCP Debugger.app"
             BlueprintName = "McpDebugger"
             ReferencedContainer = "container:McpDebugger.xcodeproj">
          </BuildableReference>
@@ -108,7 +108,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1146E62C7FDBA0650467947E"
-            BuildableName = "McpDebugger.app"
+            BuildableName = "MCP Debugger.app"
             BlueprintName = "McpDebugger"
             ReferencedContainer = "container:McpDebugger.xcodeproj">
          </BuildableReference>

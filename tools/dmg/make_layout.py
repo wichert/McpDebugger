@@ -25,7 +25,7 @@ BACKGROUND = ".background.tiff"
 WIDTH, HEIGHT = 480, 230
 TITLE_BAR = 32
 ICON_SIZE = 128
-ICONS = {"McpDebugger.app": (120, 104), "Applications": (360, 104)}
+ICONS = {"MCP Debugger.app": (120, 104), "Applications": (360, 104)}
 
 here = pathlib.Path(__file__).resolve().parent
 
