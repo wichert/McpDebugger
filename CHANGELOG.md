@@ -1,0 +1,19 @@
+# Changelog
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+First version, numbered 0.1.0 in the app.
+
+### Added
+
+- Step-by-step OAuth flow for MCP servers, with checks on every response
+- MCP protocol versions 2026-07-28 and 2025-11-25
+- Dynamic client registration and pre-registered clients
+- Token refresh, and an option to ask for `offline_access`
+- Tool list and tool calls, with arguments as a form or as JSON
+- Validation of structured results against the tool's output schema
+- Retry any request, or copy it as a `curl` command
+- Mock MCP server for trying out the app and for the tests

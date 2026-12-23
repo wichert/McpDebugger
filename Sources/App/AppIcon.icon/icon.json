@@ -1,0 +1,33 @@
+{
+  "fill" : {
+    "linear-gradient" : [ "srgb:0.20000,0.25000,0.42000,1.00000", "srgb:0.07000,0.09000,0.18000,1.00000" ]
+  },
+  "groups" : [
+    {
+      "name" : "Breakpoint",
+      "layers" : [ { "image-name" : "breakpoint.svg", "name" : "breakpoint" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "name" : "Arrows",
+      "layers" : [ {
+        "image-name" : "arrows.svg",
+        "name" : "arrows",
+        "fill-specializations" : [
+          { "value" : { "solid" : "srgb:1.00000,1.00000,1.00000,1.00000" } },
+          { "appearance" : "dark", "value" : { "solid" : "srgb:1.00000,1.00000,1.00000,1.00000" } }
+        ]
+      } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.4 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "name" : "Lanes",
+      "layers" : [ { "image-name" : "lanes.svg", "name" : "lanes" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.4 },
+      "translucency" : { "enabled" : true, "value" : 0.3 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}
