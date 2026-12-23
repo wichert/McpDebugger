@@ -15,6 +15,11 @@ on:
 
 permissions: {}
 
+# Only one run at a time. A new run waits for the current one, and replaces a run that is already waiting.
+concurrency:
+  group: codeql
+  cancel-in-progress: false
+
 jobs:
   swift:
     name: Analyze Swift
