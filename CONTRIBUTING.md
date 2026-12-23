@@ -80,6 +80,18 @@ notarization timeout. Otherwise delete the draft and merge a fix, which gives a 
 To build a signed dmg on your own Mac, without notarizing it, run `tools/build_dmg.sh`. Set `SIGN_IDENTITY` to use your
 own Developer ID certificate.
 
+### The dmg window
+
+`tools/dmg` has the background of the dmg window, and a `DS_Store` file with its size and the positions of the icons. To
+change them, edit `background.svg` or the numbers in `make_layout.py`, eject any mounted MCP Debugger dmg, and run:
+
+```bash
+tools/dmg/make_layout.py
+```
+
+This needs `uv` and `librsvg`, which are both in Homebrew. Commit the files it makes: the release build only copies
+them.
+
 ### Update signing key
 
 The app updates itself with [Sparkle](https://sparkle-project.org). The feed and the dmg are signed with a key of our
