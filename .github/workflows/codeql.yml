@@ -15,10 +15,10 @@ on:
 
 permissions: {}
 
-# Only one run at a time. A new run waits for the current one, and replaces a run that is already waiting.
+# Only one run at a time. A new run cancels the current one, so the latest code is scanned as soon as possible.
 concurrency:
   group: codeql
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   swift:
