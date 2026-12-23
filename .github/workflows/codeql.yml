@@ -1,0 +1,75 @@
+name: CodeQL
+
+# Scanning the Swift code takes long, so this does not run for pull requests.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.swift'
+      - '**.py'
+      - 'McpDebugger.xcodeproj/**'
+      - '.github/workflows/codeql.yml'
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  swift:
+    name: Analyze Swift
+    # CodeQL can not trace builds on macOS 27 or with Xcode 27.
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@v4.39.7
+        with:
+          languages: swift
+          build-mode: manual
+
+      # CodeQL only sees files that are really compiled, so caching and the integrated driver have to be off. The icon
+      # is left out because actool has hung on it here.
+      - name: Build
+        run: >-
+          xcodebuild build
+          -project McpDebugger.xcodeproj
+          -target McpDebugger
+          -configuration Debug
+          ARCHS=arm64
+          CODE_SIGNING_ALLOWED=NO
+          COMPILATION_CACHE_ENABLE_CACHING=NO
+          EXCLUDED_SOURCE_FILE_NAMES=AppIcon.icon
+          SWIFT_ENABLE_COMPILE_CACHE=NO
+          SWIFT_USE_INTEGRATED_DRIVER=NO
+
+      - uses: github/codeql-action/analyze@v4.39.7
+        with:
+          category: /language:swift
+
+  python:
+    name: Analyze Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@v4.39.7
+        with:
+          languages: python
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@v4.39.7
+        with:
+          category: /language:python
