@@ -3,6 +3,14 @@
 This project uses [Semantic Versioning](https://semver.org/). New versions are added by
 [release-please](https://github.com/googleapis/release-please), from the titles of merged pull requests.
 
+## [0.3.0](https://github.com/wichert/McpDebugger/compare/v0.2.0...v0.3.0) (2026-12-23)
+
+
+### Features
+
+* Give the dmg window a background and a fitting size ([#9](https://github.com/wichert/McpDebugger/issues/9)) ([1fb45b6](https://github.com/wichert/McpDebugger/commit/1fb45b68ae0f8e9dbbe78bc93eba89da648904af))
+* Name the app MCP Debugger ([#10](https://github.com/wichert/McpDebugger/issues/10)) ([5fdc0d9](https://github.com/wichert/McpDebugger/commit/5fdc0d94780a531332485c254009d1d0ab5dab9d))
+
 ## [0.2.0](https://github.com/wichert/McpDebugger/compare/v0.1.0...v0.2.0) (2026-12-23)
 
 
