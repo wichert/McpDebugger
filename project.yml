@@ -6,6 +6,10 @@ options:
 configFiles:
   Debug: Config/Version.xcconfig
   Release: Config/Version.xcconfig
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.1
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -17,9 +21,15 @@ targets:
     type: application
     platform: macOS
     sources: [Sources]
+    dependencies:
+      - package: Sparkle
     settings:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Only tools/build_dmg.sh sets the feed, so that other builds do not replace themselves with a release.
+        UPDATE_FEED_URL: ""
+        # Public half of the key that signs updates. See "Update signing key" in CONTRIBUTING.md.
+        UPDATE_PUBLIC_KEY: "zrYh+gsIema8TSC93jgP/7PCeAvzt1KKHQrqlwtrKmM="
     info:
       path: Sources/App/Info.plist
       properties:
@@ -32,6 +42,11 @@ targets:
         # A debugger has to be able to talk to plain-HTTP development servers.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
+        SUFeedURL: $(UPDATE_FEED_URL)
+        SUPublicEDKey: $(UPDATE_PUBLIC_KEY)
+        SURequireFeedBundleIdentifier: true
+        SURequireSignedFeed: true
+        SUVerifyUpdateBeforeExtraction: true
   McpDebuggerTests:
     type: bundle.unit-test
     platform: macOS

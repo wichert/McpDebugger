@@ -90,12 +90,22 @@ jobs:
           xcrun stapler staple "$dmg"
           xcrun stapler validate "$dmg"
 
-      - name: Add the dmg to the draft release
+      # Installed apps get this from the newest published release, so they do not see the update while this is a draft.
+      - name: Make the update feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          gh release view "$TAG" --json body --jq .body > "$RUNNER_TEMP/notes.md"
+          tools/build_appcast.sh "build/McpDebugger-${TAG#v}.dmg" \
+            "https://github.com/$GH_REPO/releases/download/$TAG" < "$RUNNER_TEMP/notes.md"
+
+      - name: Add the dmg and the update feed to the draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
-          gh release upload "$TAG" "build/McpDebugger-${TAG#v}.dmg" --clobber
+          gh release upload "$TAG" "build/McpDebugger-${TAG#v}.dmg" build/appcast.xml --clobber
           gh release edit "$TAG" --title "$TAG"
 
       - name: Remove the signing keys
