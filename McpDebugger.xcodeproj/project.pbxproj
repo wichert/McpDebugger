@@ -97,8 +97,8 @@
 		BBF63E20C433373FF054D74C /* ToolCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolCheckerTests.swift; sourceTree = "<group>"; };
 		BD716D7DFD5186B8B4247565 /* ToolResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolResult.swift; sourceTree = "<group>"; };
 		BFFE1B2891A548544D55C881 /* FlowMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowMachine.swift; sourceTree = "<group>"; };
-		C298F0EF5FF9876E64FDCE18 /* McpDebugger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = McpDebugger.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6DB2BC15BC97B5674C2AF73 /* StepInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepInspector.swift; sourceTree = "<group>"; };
+		CEFA6FF87A0DDF840A1DAAE4 /* MCP Debugger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MCP Debugger.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D7CD174F642C5E454FB3C6D9 /* FlowState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowState.swift; sourceTree = "<group>"; };
 		D8A6D3B4030FA7C072DC2DD6 /* ProxyResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxyResolver.swift; sourceTree = "<group>"; };
 		DAD84DABC797311172532875 /* SchemaForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemaForm.swift; sourceTree = "<group>"; };
@@ -168,7 +168,7 @@
 		523448F8FC1DBDA6BF558F6A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C298F0EF5FF9876E64FDCE18 /* McpDebugger.app */,
+				CEFA6FF87A0DDF840A1DAAE4 /* MCP Debugger.app */,
 				046AA4FAECB8220619375552 /* McpDebuggerTests.xctest */,
 			);
 			name = Products;
@@ -272,7 +272,7 @@
 				9F03BB1F5969F3BDA7A6ABC4 /* Sparkle */,
 			);
 			productName = McpDebugger;
-			productReference = C298F0EF5FF9876E64FDCE18 /* McpDebugger.app */;
+			productReference = CEFA6FF87A0DDF840A1DAAE4 /* MCP Debugger.app */;
 			productType = "com.apple.product-type.application";
 		};
 		3975C69D04E5BAC00FF60D38 /* McpDebuggerTests */ = {
@@ -490,7 +490,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = biz.simplon.McpDebuggerTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/McpDebugger.app/Contents/MacOS/McpDebugger";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MCP Debugger.app/Contents/MacOS/MCP Debugger";
 			};
 			name = Release;
 		};
@@ -505,6 +505,8 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = biz.simplon.McpDebugger;
+				PRODUCT_MODULE_NAME = McpDebugger;
+				PRODUCT_NAME = "MCP Debugger";
 				SDKROOT = macosx;
 				UPDATE_FEED_URL = "";
 				UPDATE_PUBLIC_KEY = "zrYh+gsIema8TSC93jgP/7PCeAvzt1KKHQrqlwtrKmM=";
@@ -524,7 +526,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = biz.simplon.McpDebuggerTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/McpDebugger.app/Contents/MacOS/McpDebugger";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MCP Debugger.app/Contents/MacOS/MCP Debugger";
 			};
 			name = Debug;
 		};
@@ -539,6 +541,8 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = biz.simplon.McpDebugger;
+				PRODUCT_MODULE_NAME = McpDebugger;
+				PRODUCT_NAME = "MCP Debugger";
 				SDKROOT = macosx;
 				UPDATE_FEED_URL = "";
 				UPDATE_PUBLIC_KEY = "zrYh+gsIema8TSC93jgP/7PCeAvzt1KKHQrqlwtrKmM=";

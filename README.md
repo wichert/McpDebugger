@@ -32,7 +32,7 @@ MCP Debugger needs macOS 26 or later.
 
 1. Download the `.dmg` file of the newest version from the
    [releases page](https://github.com/wichert/McpDebugger/releases).
-2. Open it, and drag McpDebugger to the Applications folder.
+2. Open it, and drag MCP Debugger to the Applications folder.
 
 The app can [update itself](#updates) after that.
 
@@ -50,7 +50,7 @@ Or build it in a terminal:
 xcodebuild -scheme McpDebugger -configuration Release -derivedDataPath build build
 ```
 
-The app is then at `build/Build/Products/Release/McpDebugger.app`. You can move it to your Applications folder.
+The app is then at `build/Build/Products/Release/MCP Debugger.app`. You can move it to your Applications folder.
 
 ## Getting started
 
@@ -161,7 +161,7 @@ page were made with this server.
 
 The second time you start the app, it asks if it may check for new versions. You can change your answer in
 **Settings** (⌘,), and also choose to install updates without being asked. To check right away, choose
-**Check for Updates…** in the McpDebugger menu.
+**Check for Updates…** in the MCP Debugger menu.
 
 The app gets updates from the releases page on GitHub, and checks their signature before it installs them. A version that
 you built yourself does not update itself.

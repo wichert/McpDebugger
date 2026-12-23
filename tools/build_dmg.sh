@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 build_number="${1:-1}"
 identity="${SIGN_IDENTITY:-Developer ID Application: Simplon B.V. (RW4C3Y8FJF)}"
-app=build/Build/Products/Release/McpDebugger.app
+app="build/Build/Products/Release/MCP Debugger.app"
 sparkle="$app/Contents/Frameworks/Sparkle.framework"
 # The newest published release. Drafts do not count.
 feed="${UPDATE_FEED_URL:-https://github.com/wichert/McpDebugger/releases/latest/download/appcast.xml}"
@@ -48,7 +48,7 @@ dmg="build/McpDebugger-$version.dmg"
 contents="$(mktemp -d)"
 trap 'rm -rf "$contents"' EXIT
 chmod 755 "$contents"
-ditto "$app" "$contents/McpDebugger.app"
+ditto "$app" "$contents/MCP Debugger.app"
 ln -s /Applications "$contents/Applications"
 # How Finder shows the window. See tools/dmg/make_layout.py, which depends on the file names and the volume name.
 cp tools/dmg/background.tiff "$contents/.background.tiff"
