@@ -3,6 +3,13 @@
 This project uses [Semantic Versioning](https://semver.org/). New versions are added by
 [release-please](https://github.com/googleapis/release-please), from the titles of merged pull requests.
 
+## 0.1.0 (2026-12-23)
+
+
+### Features
+
+* Provide a signed dmg for each release ([#1](https://github.com/wichert/McpDebugger/issues/1)) ([7c00a37](https://github.com/wichert/McpDebugger/commit/7c00a37edba6e6bd61a37f03e0fc33292bfdf179))
+
 ## [Unreleased]
 
 First version, numbered 0.1.0 in the app.
