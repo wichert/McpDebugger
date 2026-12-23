@@ -11,7 +11,7 @@ build_number="${1:-1}"
 identity="${SIGN_IDENTITY:-Developer ID Application: Simplon B.V. (RW4C3Y8FJF)}"
 app=build/Build/Products/Release/McpDebugger.app
 sparkle="$app/Contents/Frameworks/Sparkle.framework"
-# The newest published release. Drafts do not count.
+# The latest release. Drafts and pre-releases do not count.
 feed="${UPDATE_FEED_URL:-https://github.com/wichert/McpDebugger/releases/latest/download/appcast.xml}"
 
 # Notarization needs the hardened runtime, a timestamp, and no get-task-allow entitlement.

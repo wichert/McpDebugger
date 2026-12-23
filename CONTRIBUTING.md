@@ -63,19 +63,22 @@ checked, and are missing from the changelog if they do not follow this format.
    version number, in `Config/Version.xcconfig`, and the changelog.
 2. Squash-merge that pull request. This tags the version and makes a draft release. The dmg is then built, signed,
    notarized and added to the draft, together with the update feed `appcast.xml`. This takes a while.
-3. Wait until "(dmg not ready)" is gone from the title of the
-   [draft release](https://github.com/wichert/McpDebugger/releases). Check the dmg and publish the release. Installed
-   apps find the update from then on.
+3. The [release](https://github.com/wichert/McpDebugger/releases) is then published automatically, and installed apps
+   find the update from then on.
 
 > [!IMPORTANT]
-> Published releases are immutable: the dmg and the tag can not be added, replaced or removed. Fix mistakes with a new
-> version.
+> There is no moment to check the dmg before it is published, so test the app before you merge. Published releases are
+> immutable: the dmg and the tag can not be added, replaced or removed. Fix mistakes with a new version.
 
-The update shows the release notes as they were when the feed was made. Changing them in the draft does not change the
+Do not mark a release as a pre-release. The app looks for updates in the latest release, and GitHub skips pre-releases
+for that.
+
+The update shows the release notes as they were when the feed was made. Changing them on GitHub does not change the
 feed, which is signed.
 
-If building the dmg fails, the release stays a draft. Rerun the failed job if it was a temporary problem, such as a
-notarization timeout. Otherwise delete the draft and merge a fix, which gives a new version.
+If building the dmg fails, the release stays a draft with "(dmg not ready)" in its title. Rerun the failed job if it was
+a temporary problem, such as a notarization timeout. Otherwise delete the draft and merge a fix, which gives a new
+version.
 
 To build a signed dmg on your own Mac, without notarizing it, run `tools/build_dmg.sh`. Set `SIGN_IDENTITY` to use your
 own Developer ID certificate.
