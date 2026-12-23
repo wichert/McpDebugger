@@ -34,6 +34,8 @@ MCP Debugger needs macOS 26 or later.
    [releases page](https://github.com/wichert/McpDebugger/releases).
 2. Open it, and drag McpDebugger to the Applications folder.
 
+The app can [update itself](#updates) after that.
+
 ### Build it yourself
 
 You need Xcode 26 or later:
@@ -155,6 +157,15 @@ page were made with this server.
 
 ## Good to know
 
+### Updates
+
+The second time you start the app, it asks if it may check for new versions. You can change your answer in
+**Settings** (⌘,), and also choose to install updates without being asked. To check right away, choose
+**Check for Updates…** in the McpDebugger menu.
+
+The app gets updates from the releases page on GitHub, and checks their signature before it installs them. A version that
+you built yourself does not update itself.
+
 ### Tokens and secrets
 
 - The client secret and tokens are kept in memory only. They are gone when you quit the app.
@@ -201,3 +212,6 @@ Copyright © 2026 Wichert Akkerman
 MCP Debugger is free software: you can redistribute it and/or modify it under the terms of the GNU General
 Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
 option) any later version. It comes without any warranty. See [LICENSE](LICENSE) for the details.
+
+It uses [Sparkle](https://sparkle-project.org) to update itself, which has
+[its own license](https://github.com/sparkle-project/Sparkle/blob/2.x/LICENSE).

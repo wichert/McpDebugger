@@ -4,6 +4,11 @@ import Testing
 @testable import McpDebugger
 
 struct UnitTests {
+    /// Otherwise a build from Xcode, or a test run, could replace itself with a release.
+    @Test @MainActor func developmentBuildsDoNotUpdate() {
+        #expect(Updates() == nil)
+    }
+
     @Test func refreshBeforeExpiry() {
         let now = Date()
         func tokens(_ lifetime: TimeInterval, left: TimeInterval, refresh: String? = "r") -> Tokens {

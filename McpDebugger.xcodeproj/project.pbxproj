@@ -14,6 +14,7 @@
 		1183AB7169DEF147BA697162 /* FlowRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85C679C5D46645D89A3E2911 /* FlowRequests.swift */; };
 		17E89C515B70BBB9F2859A45 /* HTTPExchange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4EBAF7A3CFFEB37589BF51 /* HTTPExchange.swift */; };
 		1CE0D4195CFCA992564DD0F3 /* BearerChallenge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8EC4FA0EA62E65D4E0852E /* BearerChallenge.swift */; };
+		20303398838B15B6D42C5004 /* Updates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9159746D5B71670F6059C01C /* Updates.swift */; };
 		253CB9A5059DA536B3016D8A /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DB46A2BA36592E18626769F /* HTTPClient.swift */; };
 		25E614FF867B81976A6C9E29 /* Discovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D633DEBC78FE17E6AB40CA /* Discovery.swift */; };
 		292894D24EE06188AE644382 /* CallbackListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = F535E0E0A3AD2DD39591953C /* CallbackListener.swift */; };
@@ -25,6 +26,7 @@
 		5CDE8E4D2010F1D825B64F9E /* FlowRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB014936DAF437DE8721F34 /* FlowRunner.swift */; };
 		61005865BE1824867E994C1C /* ToolForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40B35EA3CE2269D1C93CB405 /* ToolForm.swift */; };
 		6A13EE968383BE9BF883C6CC /* ToolCheckerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF63E20C433373FF054D74C /* ToolCheckerTests.swift */; };
+		6E7373A4600FF6C0D03C1FA2 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 9F03BB1F5969F3BDA7A6ABC4 /* Sparkle */; };
 		722F70BCE640DBF235DB33A4 /* UnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107E423117532B4B21FC43E3 /* UnitTests.swift */; };
 		76A89C2FBF9FD3BC9FBBCF44 /* Tool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD29CE3A8EE678691B9E00E /* Tool.swift */; };
 		84F06D73B93F5F89CE54120B /* FlowState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7CD174F642C5E454FB3C6D9 /* FlowState.swift */; };
@@ -87,6 +89,7 @@
 		8BD29CE3A8EE678691B9E00E /* Tool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tool.swift; sourceTree = "<group>"; };
 		8DB46A2BA36592E18626769F /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
 		8E1BA69E265B351020BE9C22 /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
+		9159746D5B71670F6059C01C /* Updates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updates.swift; sourceTree = "<group>"; };
 		9217BC8173B16F7E3DF94BC6 /* OutputSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputSchema.swift; sourceTree = "<group>"; };
 		AAB9BA94B62F9D7C46DBEC90 /* ToolAnnotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolAnnotation.swift; sourceTree = "<group>"; };
 		B2A81D3131992AD5F4565FD8 /* EndToEndTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndToEndTests.swift; sourceTree = "<group>"; };
@@ -105,6 +108,17 @@
 		FA80AF9DB8DD8D24BD6472F2 /* HTTPMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPMessages.swift; sourceTree = "<group>"; };
 		FBD4FE8D0C78CB7C41934028 /* SequenceDiagram.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SequenceDiagram.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		60A525B4334C0FAB907C1276 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E7373A4600FF6C0D03C1FA2 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		08108D18F4E4AA46743D884E /* Tests */ = {
@@ -216,6 +230,7 @@
 				B4F901C8D9D094F93DCCE970 /* AppIcon.icon */,
 				213C4E582810A69FA376662A /* Info.plist */,
 				6E2060DC239A207982BBF635 /* McpDebuggerApp.swift */,
+				9159746D5B71670F6059C01C /* Updates.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -246,6 +261,7 @@
 			buildPhases = (
 				1885A2017163CA3FE5395CBC /* Sources */,
 				A32BCB9F91E93CAF820BDB0A /* Resources */,
+				60A525B4334C0FAB907C1276 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -253,6 +269,7 @@
 			);
 			name = McpDebugger;
 			packageProductDependencies = (
+				9F03BB1F5969F3BDA7A6ABC4 /* Sparkle */,
 			);
 			productName = McpDebugger;
 			productReference = C298F0EF5FF9876E64FDCE18 /* McpDebugger.app */;
@@ -302,6 +319,9 @@
 			);
 			mainGroup = 33956E3AD94B778DF146FF2C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				EB520475148E474DA82D7CF7 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 523448F8FC1DBDA6BF558F6A /* Products */;
 			projectDirPath = "";
@@ -362,6 +382,7 @@
 				9F56E0F196545F32C96B2FCF /* ToolResult.swift in Sources */,
 				01C38FD496E97AA1B7BDE26B /* ToolRunner.swift in Sources */,
 				8FDBA88D2891E001CBA396CD /* ToolsView.swift in Sources */,
+				20303398838B15B6D42C5004 /* Updates.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -485,6 +506,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = biz.simplon.McpDebugger;
 				SDKROOT = macosx;
+				UPDATE_FEED_URL = "";
+				UPDATE_PUBLIC_KEY = "zrYh+gsIema8TSC93jgP/7PCeAvzt1KKHQrqlwtrKmM=";
 			};
 			name = Debug;
 		};
@@ -517,6 +540,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = biz.simplon.McpDebugger;
 				SDKROOT = macosx;
+				UPDATE_FEED_URL = "";
+				UPDATE_PUBLIC_KEY = "zrYh+gsIema8TSC93jgP/7PCeAvzt1KKHQrqlwtrKmM=";
 			};
 			name = Release;
 		};
@@ -611,6 +636,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		EB520475148E474DA82D7CF7 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9F03BB1F5969F3BDA7A6ABC4 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EB520475148E474DA82D7CF7 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 9388BD890488FFCD12C7B3B5 /* Project object */;
 }

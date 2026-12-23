@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct McpDebuggerApp: App {
     @State private var runner = FlowRunner()
+    @State private var updates = Updates()
 
     init() {
         // Smart quotes and dashes would break JSON and other text meant for a server.
@@ -16,5 +17,16 @@ struct McpDebuggerApp: App {
             ContentView(runner: runner)
         }
         .defaultSize(width: 1320, height: 860)
+        .commands {
+            CommandGroup(after: .appInfo) {
+                if let updates {
+                    CheckForUpdatesButton(updates: updates)
+                }
+            }
+        }
+
+        Settings {
+            UpdateSettings(updates: updates)
+        }
     }
 }

@@ -62,19 +62,48 @@ checked, and are missing from the changelog if they do not follow this format.
 1. Every change on `main` with a `feat` or `fix` updates the pull request `chore(main): release X.Y.Z`. It has the new
    version number, in `Config/Version.xcconfig`, and the changelog.
 2. Squash-merge that pull request. This tags the version and makes a draft release. The dmg is then built, signed,
-   notarized and added to the draft, which takes a while.
+   notarized and added to the draft, together with the update feed `appcast.xml`. This takes a while.
 3. Wait until "(dmg not ready)" is gone from the title of the
-   [draft release](https://github.com/wichert/McpDebugger/releases). Check the dmg and publish the release.
+   [draft release](https://github.com/wichert/McpDebugger/releases). Check the dmg and publish the release. Installed
+   apps find the update from then on.
 
 > [!IMPORTANT]
 > Published releases are immutable: the dmg and the tag can not be added, replaced or removed. Fix mistakes with a new
 > version.
+
+The update shows the release notes as they were when the feed was made. Changing them in the draft does not change the
+feed, which is signed.
 
 If building the dmg fails, the release stays a draft. Rerun the failed job if it was a temporary problem, such as a
 notarization timeout. Otherwise delete the draft and merge a fix, which gives a new version.
 
 To build a signed dmg on your own Mac, without notarizing it, run `tools/build_dmg.sh`. Set `SIGN_IDENTITY` to use your
 own Developer ID certificate.
+
+### Update signing key
+
+The app updates itself with [Sparkle](https://sparkle-project.org). The feed and the dmg are signed with a key of our own,
+next to the Developer ID signature of the dmg. The public half is `UPDATE_PUBLIC_KEY` in `project.yml`, and the private half is the secret
+`SPARKLE_PRIVATE_KEY`. Building a dmg fails without the first, and making the feed fails if they do not belong together.
+
+To make the key, build the app once and run:
+
+```bash
+build/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys --account McpDebugger
+```
+
+This keeps the private key in your login keychain and prints the public key. Put that in `project.yml` and run
+`xcodegen generate`. Then store the private key in GitHub:
+
+```bash
+build/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys --account McpDebugger -x sparkle.key
+gh secret set SPARKLE_PRIVATE_KEY --env release < sparkle.key
+rm sparkle.key
+```
+
+> [!IMPORTANT]
+> Keep a backup of the private key. GitHub does not show secrets again, and installed apps do not trust a feed that is
+> signed with another key right away.
 
 ### Repository settings
 
@@ -97,20 +126,21 @@ secrets:
 | `NOTARY_KEY` | Contents of the `.p8` file of an App Store Connect team API key with the Developer role |
 | `NOTARY_KEY_ID` | ID of that key |
 | `NOTARY_ISSUER_ID` | Issuer ID of the App Store Connect team |
+| `SPARKLE_PRIVATE_KEY` | Private half of the [update signing key](#update-signing-key) |
 
 ## Where things are
 
 | Folder | Contents |
 | - | - |
 | `Config` | The version number |
-| `Sources/App` | App entry point, icon and `Info.plist` |
+| `Sources/App` | App entry point, updates, icon and `Info.plist` |
 | `Sources/Flow` | The authorization flow: its state, its requests, and the checks on responses |
 | `Sources/OAuth` | OAuth models, metadata discovery, `WWW-Authenticate` parsing |
 | `Sources/MCP` | Tools, tool calls, JSON and JSON Schema |
 | `Sources/Net` | HTTP client, proxy lookup, callback listener, `curl` export |
 | `Sources/Views` | SwiftUI views |
 | `Tests` | Unit tests and end-to-end tests |
-| `tools` | The mock server and its tools, and the script that builds the dmg |
+| `tools` | The mock server and its tools, and the scripts that build the dmg and the update feed |
 
 ## License
 
