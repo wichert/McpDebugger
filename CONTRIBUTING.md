@@ -31,10 +31,78 @@ The end-to-end tests start `tools/mock_server.py` themselves and run complete fl
 change how the app handles a server response, add or extend a scenario there and a test in
 `Tests/EndToEndTests.swift`.
 
+### GitHub Actions
+
+Every action is locked to a commit in `.github/workflows/actions.lock`. After adding or updating an action in a
+workflow, update that file with [gh-actions-lock](https://github.com/github/gh-actions-lock) and commit the result:
+
+```bash
+gh actions-lock
+```
+
+A check on the pull request fails if the file is not up to date.
+
+### Pull request titles
+
+Pull requests are squash-merged, and their title becomes the commit message. The changelog and the next version number
+are made from those, so titles have to follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+| Title | Effect |
+| - | - |
+| `feat: Show tool icons` | New minor version, listed under Features |
+| `fix: Handle empty scopes` | New patch version, listed under Bug Fixes |
+| `feat!: Drop support for protocol version 2025-11-25` | New major version, or minor version before 1.0 |
+| `docs: …`, `test: …`, `refactor: …`, `ci: …`, `chore: …` | No release, not in the changelog |
+
+A check on the pull request tells you if the title is not right. Commits that are pushed straight to `main` are not
+checked, and are missing from the changelog if they do not follow this format.
+
+## Making a release
+
+1. Every change on `main` with a `feat` or `fix` updates the pull request `chore(main): release X.Y.Z`. It has the new
+   version number, in `Config/Version.xcconfig`, and the changelog.
+2. Squash-merge that pull request. This tags the version and makes a draft release. The dmg is then built, signed,
+   notarized and added to the draft, which takes a while.
+3. Wait until "(dmg not ready)" is gone from the title of the
+   [draft release](https://github.com/wichert/McpDebugger/releases). Check the dmg and publish the release.
+
+> [!IMPORTANT]
+> Published releases are immutable: the dmg and the tag can not be added, replaced or removed. Fix mistakes with a new
+> version.
+
+If building the dmg fails, the release stays a draft. Rerun the failed job if it was a temporary problem, such as a
+notarization timeout. Otherwise delete the draft and merge a fix, which gives a new version.
+
+To build a signed dmg on your own Mac, without notarizing it, run `tools/build_dmg.sh`. Set `SIGN_IDENTITY` to use your
+own Developer ID certificate.
+
+### Repository settings
+
+Releases need these settings in GitHub:
+
+- **Actions → General:** allow GitHub Actions to create and approve pull requests.
+- **General → Pull Requests:** only allow squash merging, with the pull request title as the default message.
+- **General → Releases:** enable release immutability.
+- Do not make the title check required. It does not run for the release pull request, because GitHub does not start
+  workflows for pull requests that were made by a workflow.
+
+They also need an environment called `release`, under **Environments**. Only allow the `main` branch to deploy to it, so
+that workflows on other branches cannot read the signing secrets. Add these as environment secrets, not as repository
+secrets:
+
+| Secret | Value |
+| - | - |
+| `DEVELOPER_ID_P12` | Developer ID Application certificate with its private key, as a base64-encoded `.p12` file |
+| `DEVELOPER_ID_P12_PASSWORD` | Password of the `.p12` file |
+| `NOTARY_KEY` | Contents of the `.p8` file of an App Store Connect team API key with the Developer role |
+| `NOTARY_KEY_ID` | ID of that key |
+| `NOTARY_ISSUER_ID` | Issuer ID of the App Store Connect team |
+
 ## Where things are
 
 | Folder | Contents |
 | - | - |
+| `Config` | The version number |
 | `Sources/App` | App entry point, icon and `Info.plist` |
 | `Sources/Flow` | The authorization flow: its state, its requests, and the checks on responses |
 | `Sources/OAuth` | OAuth models, metadata discovery, `WWW-Authenticate` parsing |
@@ -42,7 +110,7 @@ change how the app handles a server response, add or extend a scenario there and
 | `Sources/Net` | HTTP client, proxy lookup, callback listener, `curl` export |
 | `Sources/Views` | SwiftUI views |
 | `Tests` | Unit tests and end-to-end tests |
-| `tools` | The mock server and its tools |
+| `tools` | The mock server and its tools, and the script that builds the dmg |
 
 ## License
 

@@ -3,7 +3,9 @@ import Foundation
 /// Builds the request for each step. Pure: the same state always gives the same request,
 /// which is what makes a retry identical to the original.
 enum FlowRequests {
-    static let userAgent = Parameter("User-Agent", "McpDebugger/0.1")
+    private static let appVersion =
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
+    static let userAgent = Parameter("User-Agent", "McpDebugger/\(appVersion)")
 
     static func request(for kind: StepKind, _ state: FlowState) -> HTTPRequestSpec? {
         switch kind {
@@ -46,7 +48,7 @@ enum FlowRequests {
 
     private static func mcp(_ method: String, id: Int?, _ state: FlowState, token: Bool,
                             params extra: [JSONValue.Member] = []) -> HTTPRequestSpec {
-        let clientInfo: JSONValue = ["name": "McpDebugger", "version": "0.1.0"]
+        let clientInfo: JSONValue = ["name": "McpDebugger", "version": .string(appVersion)]
         var headers = [Parameter("Content-Type", "application/json"),
                        Parameter("Accept", "application/json, text/event-stream"), userAgent]
         var params = extra

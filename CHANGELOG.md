@@ -1,7 +1,7 @@
 # Changelog
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
-[Semantic Versioning](https://semver.org/).
+This project uses [Semantic Versioning](https://semver.org/). New versions are added by
+[release-please](https://github.com/googleapis/release-please), from the titles of merged pull requests.
 
 ## [Unreleased]
 

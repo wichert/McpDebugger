@@ -28,8 +28,15 @@ It supports MCP protocol versions 2026-07-28 and 2025-11-25.
 
 ## Install
 
-MCP Debugger needs macOS 26 or later. There is no ready-made download yet, so you have to build it with
-Xcode 26 or later:
+MCP Debugger needs macOS 26 or later.
+
+1. Download the `.dmg` file of the newest version from the
+   [releases page](https://github.com/wichert/McpDebugger/releases).
+2. Open it, and drag McpDebugger to the Applications folder.
+
+### Build it yourself
+
+You need Xcode 26 or later:
 
 1. Clone this repository.
 2. Open `McpDebugger.xcodeproj` in Xcode.

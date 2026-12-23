@@ -83,6 +83,7 @@
 		7AA80B6CD118BEF5557ABF75 /* SchemaOutline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemaOutline.swift; sourceTree = "<group>"; };
 		84D633DEBC78FE17E6AB40CA /* Discovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discovery.swift; sourceTree = "<group>"; };
 		85C679C5D46645D89A3E2911 /* FlowRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowRequests.swift; sourceTree = "<group>"; };
+		892669818EC31929F95690DB /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		8BD29CE3A8EE678691B9E00E /* Tool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tool.swift; sourceTree = "<group>"; };
 		8DB46A2BA36592E18626769F /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
 		8E1BA69E265B351020BE9C22 /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
@@ -135,10 +136,19 @@
 		33956E3AD94B778DF146FF2C = {
 			isa = PBXGroup;
 			children = (
+				4EE8442B77FE831AA1AA119B /* Config */,
 				0F2E6E3226440B41CC95D4F3 /* Sources */,
 				08108D18F4E4AA46743D884E /* Tests */,
 				523448F8FC1DBDA6BF558F6A /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		4EE8442B77FE831AA1AA119B /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				892669818EC31929F95690DB /* Version.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		523448F8FC1DBDA6BF558F6A /* Products */ = {
@@ -381,6 +391,7 @@
 /* Begin XCBuildConfiguration section */
 		2F5A1F20B65E7EFA99FB2812 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 892669818EC31929F95690DB /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -434,7 +445,6 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -512,6 +522,7 @@
 		};
 		D9500EF0C99792598BDBB585 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 892669818EC31929F95690DB /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -559,7 +570,6 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
